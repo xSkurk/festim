@@ -784,12 +784,14 @@ function renderDaynav(){const base=now().date, current=$('date').value;let offse
  const provider=selected!==null&&s?pickProvider(date,selected,s.duration,choice):null;
  if(!provider){$('bookerror').textContent='Aika ei ole enää vapaa. Valitse uusi aika tai tekijä.';selected=null;refreshProviderSelect();renderSlots();return}
  const b={id:uid(),date,start:selected,end:selected+s.duration,duration:s.duration,staffId:provider.id,staffName:provider.name,serviceId:s.id,service:s.name,price:s.price,name:$('customer').value.trim(),phone:$('phone').value.trim(),email:$('email').value.trim(),status:'active',history:[]};
- if(!b.name||!phoneKey(b.phone)){$('bookerror').textContent='Täytä nimi ja puhelin.';return}
+ if(!b.name){$('bookerror').textContent='Täytä asiakkaan nimi.';return}
+ if(!validPhoneInput(b.phone)){$('bookerror').textContent='Tarkista puhelinnumero. Vähintään 7 numeroa, myös lyhyet numerot hyväksytään.';return}
  b.code=newCode(db.bookings,b.id);db.bookings.push(b);adminDate=date;adminStaffId=b.staffId;store();
  selected=null;$('bookform').reset();$('date').value=date;$('serviceSelect').value=s.id;$('providerSelect').value=choice;
  renderSlots();$('bookerror').textContent='';showBookingConfirmation(b);
 };
 function phoneKey(s){let p=String(s||'').replace(/\D/g,'');if(p.startsWith('358'))p='0'+p.slice(3);if(p.startsWith('00358'))p='0'+p.slice(5);return p}
+function validPhoneInput(s){const value=String(s||'').trim();return /^\+?[\d\s().-]+$/.test(value)&&value.replace(/\D/g,'').length>=7}
 let managedId=null;
 function bookingInfo(b){
  return `<div class="booking-info"><strong>${esc(b.service)}</strong><span>${esc(bookingStaffName(b))} · ${esc(displayDate(b.date))} klo ${clock(b.start)}–${clock(b.end)}</span><span>${euro(b.price)} · Varauskoodi <strong>${esc(b.code)}</strong></span></div>`;
@@ -853,7 +855,7 @@ function createManualBooking(fields){
  if(!p?.active||!s||!Number.isFinite(start)||!date||!available(date,start,s.duration,p.id))return {error:'Aika ei ole enää vapaa. Valitse uusi aika, palvelu tai tekijä.'};
  const name=String(fields.name||'').trim(),phone=String(fields.phone||'').trim();
  if(!name)return {error:'Täytä asiakkaan nimi.'};
- if(phone&&!phoneKey(phone))return {error:'Tarkista puhelinnumero tai jätä kenttä tyhjäksi.'};
+ if(phone&&!validPhoneInput(phone))return {error:'Tarkista puhelinnumero (vähintään 7 numeroa) tai jätä kenttä tyhjäksi.'};
  const b={id:uid(),date,start,end:start+s.duration,duration:s.duration,staffId:p.id,staffName:p.name,serviceId:s.id,service:s.name,price:s.price,name,phone,email:'',status:'active',history:[],source:'phone'};
  b.code=newCode(db.bookings,b.id);
  const updated={...db,bookings:[...db.bookings,b]};
