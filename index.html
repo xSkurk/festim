@@ -442,8 +442,55 @@ body.admin-mode{background:#f2efe7}
 #admin .history-head h3{margin:0}
 .seed-note{margin-top:12px!important}
 @media(max-width:350px){#slots .slot-unavailable small{font-size:9px}}
+
+/* Authentic portfolio slideshow with a quiet progress indicator and manual controls. */
+.hero-carousel{background:#242424;isolation:isolate;overflow:hidden}
+.hero-slide{position:absolute;inset:0;width:100%;height:100%;max-width:100%;display:block;object-fit:cover;object-position:50% 56%;opacity:0;transition:opacity .65s ease;pointer-events:none}
+.hero-slide.is-active{opacity:1}
+.hero-carousel .visual-grid{z-index:2;background:linear-gradient(180deg,#13131350 0,transparent 30%,transparent 42%,#131313d6 100%);pointer-events:none}
+.hero-gallery-link{position:absolute;z-index:3;top:16px;right:16px;display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:7px 12px;border:1px solid #ffffff55;border-radius:8px;color:#fff;background:#171715bf;backdrop-filter:blur(8px);font-size:12px;font-weight:650;transition:background .2s,border-color .2s}
+.hero-gallery-link .ui-icon{color:var(--gold)}
+.hero-gallery-link:hover{background:#171715;border-color:var(--gold)}
+.hero-carousel .seal{z-index:3;bottom:24px;right:23px}
+.hero-carousel-controls{position:absolute;z-index:4;bottom:22px;left:22px;max-width:calc(100% - 150px);display:grid;gap:8px;color:#fff}
+.hero-slide-caption{display:flex;align-items:center;gap:10px;font-size:12px;font-weight:650;line-height:1.2;white-space:nowrap}
+#heroSlideCount{color:var(--gold);font-size:11px;font-variant-numeric:tabular-nums}
+.hero-slide-actions{display:flex;gap:6px;align-items:center}
+.hero-slide-button{width:38px;height:38px;display:grid;place-items:center;padding:0;border:1px solid #ffffff55;border-radius:8px;background:#171715a0;color:#fff;transition:background .2s,border-color .2s}
+.hero-slide-button svg{width:19px;height:19px}
+.hero-slide-button:hover,.hero-slide-button:focus-visible{background:#171715;border-color:var(--gold);color:var(--gold)}
+.hero-progress{height:3px;position:absolute;bottom:0;left:0;right:0;z-index:5;background:#ffffff38;overflow:hidden}
+.hero-progress span{display:block;height:100%;width:100%;background:var(--gold);transform:scaleX(0);transform-origin:left center}
+.home-showcase{display:block}
+#homeServices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.home-service{border-bottom:0;border-right:1px solid var(--line);min-height:86px}
+.home-service:last-child{border-right:0}
+@media(max-width:800px){
+ .hero-gallery-link{top:12px;right:12px;font-size:11px;min-height:34px;padding:6px 10px}
+ .hero-carousel-controls{bottom:13px;left:12px;gap:6px;max-width:calc(100% - 92px)}
+ .hero-slide-caption{font-size:10px;gap:6px}
+ #heroSlideCount{font-size:10px}
+ .hero-slide-button{width:36px;height:36px}
+ .hero-slide-button svg{width:18px;height:18px}
+ .hero-carousel .seal{bottom:14px;right:14px}
+ #homeServices{display:block}
+ .home-service{border-right:0;border-bottom:1px solid var(--line);min-height:54px}
+ .home-service:last-child{border-bottom:0}
+}
+@media(prefers-reduced-motion:reduce){.hero-slide,.hero-slide-button,.hero-gallery-link{transition:none!important}}
 </style></head><body><div class="demo">ESIKATSELU · Ajanvaraukset ovat testivarauksia, eivät oikeita asiakasvarauksia.</div><header class="nav"><div class="wrap navin"><a class="brand" href="#alku" id="homebrand"><img alt="" src="assets/photo-01.webp"/><span>FESTIM<small>PARTURI · SALO</small></span></a><nav aria-label="Päävalikko" class="links"><a href="#alku">Etusivu</a><a href="#palvelut">Palvelut</a><a href="#galleria">Galleria</a><a href="#meista">Festim</a><a href="#varaus">Ajanvaraus</a><a href="#yhteys">Yhteystiedot</a></nav><a class="btn" href="#varaus" id="navbook">Varaa aika <span aria-hidden="true"><svg class="ui-icon icon-diagonal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19 19 5M8 5h11v11"/></svg></span></a></div></header>
-<main id="public"><div id="alku"><section class="hero"><div class="hero-grid wrap"><div class="hero-copy"><div class="eyebrow">PARTURI / HELSINGINTIE 13 / SALO</div><h1><span>Parturi</span><span class="hero-accent">Festim<span class="dot">.</span></span></h1><p>Terävä leikkaus. Huoliteltu parta. Oma tyyli. Tervetuloa Helsingintielle, ajanvarauksella tai ilman.</p><div class="actions"><a class="btn" href="#varaus">Varaa oma aikasi <span><svg class="ui-icon icon-diagonal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19 19 5M8 5h11v11"/></svg></span></a><a class="textlink" href="#palvelut">Tutustu palveluihin <span><svg class="ui-icon icon-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v15m-6-6 6 6 6-6"/></svg></span></a></div><div class="hero-note"><span class="line"></span> PARTURI FESTIM <span>·</span> SALO</div></div><div class="hero-visual"><div aria-label="Festimin tekemä kihara hiustenleikkaus" class="portrait" role="img" style="--logo:url(assets/photo-02.webp)"></div><div class="visual-grid"></div><div class="visual-label"><span>F / 01</span><span>OMA TYYLI<br/>SALO, FINLAND</span></div><div class="seal"><img alt="Parturi Festimin alkuperäinen logo" src="assets/photo-01.webp"/></div><div class="visual-caption">FESTIMIN TYÖNÄYTE</div></div><a class="scrollcue" href="#palvelut"><i></i> TUTUSTU LIIKKEESEEN</a></div></section><div aria-hidden="true" class="marquee"><div> <span>PARTURI FESTIM</span><b><svg class="ui-icon icon-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 2v20M2 12h20M5 5l14 14m0-14L5 19"/></svg></b><span>HIUKSET &amp; PARTA</span><b><svg class="ui-icon icon-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 2v20M2 12h20M5 5l14 14m0-14L5 19"/></svg></b><span>SALO</span><b><svg class="ui-icon icon-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 2v20M2 12h20M5 5l14 14m0-14L5 19"/></svg></b> <span>PARTURI FESTIM</span><b><svg class="ui-icon icon-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 2v20M2 12h20M5 5l14 14m0-14L5 19"/></svg></b><span>HIUKSET &amp; PARTA</span><b><svg class="ui-icon icon-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 2v20M2 12h20M5 5l14 14m0-14L5 19"/></svg></b><span>SALO</span><b><svg class="ui-icon icon-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 2v20M2 12h20M5 5l14 14m0-14L5 19"/></svg></b> <span>PARTURI FESTIM</span><b><svg class="ui-icon icon-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 2v20M2 12h20M5 5l14 14m0-14L5 19"/></svg></b><span>HIUKSET &amp; PARTA</span><b><svg class="ui-icon icon-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 2v20M2 12h20M5 5l14 14m0-14L5 19"/></svg></b><span>SALO</span><b><svg class="ui-icon icon-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 2v20M2 12h20M5 5l14 14m0-14L5 19"/></svg></b> <span>PARTURI FESTIM</span><b><svg class="ui-icon icon-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 2v20M2 12h20M5 5l14 14m0-14L5 19"/></svg></b><span>HIUKSET &amp; PARTA</span><b><svg class="ui-icon icon-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 2v20M2 12h20M5 5l14 14m0-14L5 19"/></svg></b><span>SALO</span><b><svg class="ui-icon icon-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 2v20M2 12h20M5 5l14 14m0-14L5 19"/></svg></b></div></div>
+<main id="public"><div id="alku"><section class="hero"><div class="hero-grid wrap"><div class="hero-copy"><div class="eyebrow">PARTURI / HELSINGINTIE 13 / SALO</div><h1><span>Parturi</span><span class="hero-accent">Festim<span class="dot">.</span></span></h1><p>Terävä leikkaus. Huoliteltu parta. Oma tyyli. Tervetuloa Helsingintielle, ajanvarauksella tai ilman.</p><div class="actions"><a class="btn" href="#varaus">Varaa oma aikasi <span><svg class="ui-icon icon-diagonal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19 19 5M8 5h11v11"/></svg></span></a><a class="textlink" href="#palvelut">Tutustu palveluihin <span><svg class="ui-icon icon-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v15m-6-6 6 6 6-6"/></svg></span></a></div><div class="hero-note"><span class="line"></span> PARTURI FESTIM <span>·</span> SALO</div></div><div class="hero-visual hero-carousel" id="heroCarousel" role="region" aria-label="Festimin vaihtuvat työnäytteet">
+ <img class="hero-slide is-active" id="heroSlideA" src="assets/photo-02.webp" alt="Festimin tekemä kihara hiustenleikkaus" fetchpriority="high" decoding="async">
+ <img class="hero-slide" id="heroSlideB" alt="" aria-hidden="true" decoding="async">
+ <div class="visual-grid"></div>
+ <a class="hero-gallery-link" href="#galleria" data-home-filter="all">Galleria <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M8 5h11v11"/></svg></a>
+ <div class="seal"><img alt="Parturi Festimin alkuperäinen logo" src="assets/photo-01.webp"/></div>
+ <div class="hero-carousel-controls">
+  <div class="hero-slide-caption"><span>Festimin työnäyte</span><span id="heroSlideCount">1 / 9</span></div>
+  <div class="hero-slide-actions"><button type="button" class="hero-slide-button" id="heroPrev" aria-label="Edellinen työnäyte"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button><button type="button" class="hero-slide-button" id="heroToggle" aria-label="Pysäytä kuvien vaihto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5v14m6-14v14"/></svg></button><button type="button" class="hero-slide-button" id="heroNext" aria-label="Seuraava työnäyte"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button></div>
+ </div>
+ <div class="hero-progress" aria-hidden="true"><span id="heroProgress"></span></div>
+</div><a class="scrollcue" href="#palvelut"><i></i> TUTUSTU LIIKKEESEEN</a></div></section><div aria-hidden="true" class="marquee"><div> <span>PARTURI FESTIM</span><b><svg class="ui-icon icon-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 2v20M2 12h20M5 5l14 14m0-14L5 19"/></svg></b><span>HIUKSET &amp; PARTA</span><b><svg class="ui-icon icon-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 2v20M2 12h20M5 5l14 14m0-14L5 19"/></svg></b><span>SALO</span><b><svg class="ui-icon icon-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 2v20M2 12h20M5 5l14 14m0-14L5 19"/></svg></b> <span>PARTURI FESTIM</span><b><svg class="ui-icon icon-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 2v20M2 12h20M5 5l14 14m0-14L5 19"/></svg></b><span>HIUKSET &amp; PARTA</span><b><svg class="ui-icon icon-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 2v20M2 12h20M5 5l14 14m0-14L5 19"/></svg></b><span>SALO</span><b><svg class="ui-icon icon-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 2v20M2 12h20M5 5l14 14m0-14L5 19"/></svg></b> <span>PARTURI FESTIM</span><b><svg class="ui-icon icon-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 2v20M2 12h20M5 5l14 14m0-14L5 19"/></svg></b><span>HIUKSET &amp; PARTA</span><b><svg class="ui-icon icon-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 2v20M2 12h20M5 5l14 14m0-14L5 19"/></svg></b><span>SALO</span><b><svg class="ui-icon icon-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 2v20M2 12h20M5 5l14 14m0-14L5 19"/></svg></b> <span>PARTURI FESTIM</span><b><svg class="ui-icon icon-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 2v20M2 12h20M5 5l14 14m0-14L5 19"/></svg></b><span>HIUKSET &amp; PARTA</span><b><svg class="ui-icon icon-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 2v20M2 12h20M5 5l14 14m0-14L5 19"/></svg></b><span>SALO</span><b><svg class="ui-icon icon-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 2v20M2 12h20M5 5l14 14m0-14L5 19"/></svg></b></div></div>
 <div class="home-more" id="homeMore">
  <div class="wrap">
   <div class="home-next">
@@ -456,13 +503,7 @@ body.admin-mode{background:#f2efe7}
     <div class="home-block-head"><h2 id="homeServicesTitle">Palvelut</h2><a href="#palvelut" class="home-more-link">Koko hinnasto <svg class="ui-icon icon-diagonal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19 19 5M8 5h11v11"/></svg></a></div>
     <div id="homeServices"></div>
    </section>
-   <section class="home-work" aria-labelledby="homeWorkTitle">
-    <div class="home-block-head"><h2 id="homeWorkTitle">Festimin työnjälki</h2><a href="#galleria" data-home-filter="all" class="home-more-link">Galleria <svg class="ui-icon icon-diagonal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19 19 5M8 5h11v11"/></svg></a></div>
-    <div class="home-work-grid">
-     <a class="home-work-photo" href="#galleria" data-home-filter="hair"><img src="assets/photo-03.webp" loading="lazy" decoding="async" alt="Festimin tekemä hiustenleikkaus"/><span>Hiukset <svg class="ui-icon icon-diagonal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19 19 5M8 5h11v11"/></svg></span></a>
-     <a class="home-work-photo" href="#galleria" data-home-filter="beard"><img src="assets/photo-04.webp" loading="lazy" decoding="async" alt="Festimin viimeistelemä parta ja hiukset"/><span>Parta <svg class="ui-icon icon-diagonal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19 19 5M8 5h11v11"/></svg></span></a>
-    </div>
-   </section>
+   
   </div>
   
  </div>
@@ -860,7 +901,7 @@ function renderHoursAdmin(body){
   current.hours=h;store();$('hourmsg').textContent='Työajat tallennettu.';
  };
 }
-function adminView(on){$('public').hidden=on;$('admin').hidden=!on;$('mobilebook').hidden=on;$('navbook').hidden=on;document.querySelector('.links').hidden=on;document.querySelector('header.nav').hidden=on;document.querySelector('.demo').hidden=on;document.querySelector('footer.footer').hidden=on;document.body.classList.toggle('admin-mode',on);window.scrollTo(0,0);if(on){reload();renderAdmin()}else{reload();renderServices();resetSelection()}}$('adminopen').onclick=()=>adminView(true);$('back').onclick=()=>adminView(false);$('homebrand').onclick=()=>{if(!$('admin').hidden)adminView(false)};document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;renderAdmin();window.scrollTo(0,0)});function renderAdmin(){
+function adminView(on){$('public').hidden=on;$('admin').hidden=!on;$('mobilebook').hidden=on;$('navbook').hidden=on;document.querySelector('.links').hidden=on;document.querySelector('header.nav').hidden=on;document.querySelector('.demo').hidden=on;document.querySelector('footer.footer').hidden=on;document.body.classList.toggle('admin-mode',on);syncHeroCarousel();window.scrollTo(0,0);if(on){reload();renderAdmin()}else{reload();renderServices();resetSelection()}}$('adminopen').onclick=()=>adminView(true);$('back').onclick=()=>adminView(false);$('homebrand').onclick=()=>{if(!$('admin').hidden)adminView(false)};document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;renderAdmin();window.scrollTo(0,0)});function renderAdmin(){
  document.querySelectorAll('[data-tab]').forEach(b=>{const active=b.dataset.tab===tab;b.classList.toggle('active',active);if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});$('adminTitle').textContent=({calendar:'Kalenteri',staff:'Tekijät',services:'Palvelut ja hinnat',hours:'Työajat'})[tab]||'Hallinta';
  const body=$('adminbody');
  if(tab==='calendar'){renderAdminCalendar(body)}
@@ -874,6 +915,59 @@ const galleryButtons=[...document.querySelectorAll('.galleryphoto')];let gallery
 function visiblePhotos(){return galleryButtons.filter(b=>filter==='all'||b.dataset.category===filter)}
 function showPhoto(i){const list=visiblePhotos();galleryIndex=(i+list.length)%list.length;const img=list[galleryIndex].querySelector('img');$('largephoto').src=img.src;$('largephoto').alt=img.alt;$('photocount').textContent=`${galleryIndex+1} / ${list.length}`;if(!$('lightbox').open){if(typeof $('lightbox').showModal==='function')$('lightbox').showModal();else $('lightbox').setAttribute('open','')}}
 galleryButtons.forEach(b=>b.onclick=()=>showPhoto(visiblePhotos().indexOf(b)));document.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{filter=b.dataset.filter;document.querySelectorAll('[data-filter]').forEach(x=>{x.classList.toggle('active',x===b);x.setAttribute('aria-pressed',x===b)});galleryButtons.forEach(x=>{x.hidden=filter!=='all'&&x.dataset.category!==filter;if(!x.hidden)x.classList.add('shown')})});$('closephoto').onclick=()=>(typeof $('lightbox').close==='function'?$('lightbox').close():$('lightbox').removeAttribute('open'));$('previousphoto').onclick=()=>showPhoto(galleryIndex-1);$('nextphoto').onclick=()=>showPhoto(galleryIndex+1);$('lightbox').addEventListener('click',e=>{if(e.target===$('lightbox'))(typeof $('lightbox').close==='function'?$('lightbox').close():$('lightbox').removeAttribute('open'))});$('lightbox').addEventListener('keydown',e=>{if(e.key==='ArrowRight')showPhoto(galleryIndex+1);if(e.key==='ArrowLeft')showPhoto(galleryIndex-1)});document.querySelectorAll('[data-pick]').forEach(a=>a.onclick=()=>{if(service(a.dataset.pick)){$('serviceSelect').value=a.dataset.pick;resetSelection()}});
+
+
+const heroGalleryImages=galleryButtons.map(b=>b.querySelector('img')).filter(Boolean);
+const heroSlideOrder=[0,2,1,4,3,5,6,7,8].filter(i=>heroGalleryImages[i]);
+const heroLayers=[$('heroSlideA'),$('heroSlideB')],heroDuration=5500;
+const heroMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
+let heroIndex=0,heroLayer=0,heroElapsed=0,heroLast=0,heroRAF=0,heroBusy=false,heroPaused=heroMotion.matches,heroLoadToken=0;
+const heroPauseIcon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5v14m6-14v14"/></svg>';
+const heroPlayIcon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 11 7-11 7z"/></svg>';
+function heroVisible(){return !$('alku').hidden&&!$('public').hidden&&!document.hidden}
+function updateHeroToggle(){
+ $('heroToggle').innerHTML=heroPaused?heroPlayIcon:heroPauseIcon;
+ $('heroToggle').setAttribute('aria-label',heroPaused?'Käynnistä kuvien vaihto':'Pysäytä kuvien vaihto');
+ $('heroToggle').setAttribute('aria-pressed',String(heroPaused));
+}
+function updateHeroProgress(){ $('heroProgress').style.transform='scaleX('+Math.min(1,heroElapsed/heroDuration)+')' }
+function preloadHeroNext(){
+ const index=heroSlideOrder[(heroIndex+1)%heroSlideOrder.length],img=heroGalleryImages[index];
+ if(img){const preload=new Image();preload.src=img.getAttribute('src')}
+}
+async function showHeroSlide(index){
+ if(heroBusy||heroSlideOrder.length<2)return;
+ heroBusy=true;const token=++heroLoadToken;
+ const target=(index+heroSlideOrder.length)%heroSlideOrder.length,img=heroGalleryImages[heroSlideOrder[target]],incoming=heroLayers[1-heroLayer],outgoing=heroLayers[heroLayer];
+ incoming.src=img.getAttribute('src');incoming.alt=img.alt;
+ try{if(incoming.decode)await incoming.decode();else if(!incoming.complete)await new Promise((resolve,reject)=>{incoming.onload=resolve;incoming.onerror=reject})}catch(e){if(token===heroLoadToken){heroBusy=false;heroElapsed=0;heroLast=0;updateHeroProgress()}return}
+ if(token!==heroLoadToken)return;
+ outgoing.classList.remove('is-active');outgoing.setAttribute('aria-hidden','true');
+ incoming.classList.add('is-active');incoming.removeAttribute('aria-hidden');
+ heroLayer=1-heroLayer;heroIndex=target;heroElapsed=0;heroLast=0;heroBusy=false;
+ $('heroSlideCount').textContent=(heroIndex+1)+' / '+heroSlideOrder.length;
+ updateHeroProgress();preloadHeroNext();
+}
+function heroTick(now){
+ heroRAF=0;
+ if(!heroVisible()||heroPaused){heroLast=0;return}
+ if(heroLast)heroElapsed+=Math.min(now-heroLast,100);
+ heroLast=now;updateHeroProgress();
+ if(heroElapsed>=heroDuration&&!heroBusy)showHeroSlide(heroIndex+1);
+ heroRAF=requestAnimationFrame(heroTick);
+}
+function syncHeroCarousel(){
+ if(heroVisible()&&!heroPaused&&heroSlideOrder.length>1){
+  if(!heroRAF){heroLast=0;heroRAF=requestAnimationFrame(heroTick)}
+ }else{if(heroRAF)cancelAnimationFrame(heroRAF);heroRAF=0;heroLast=0}
+}
+$('heroPrev').onclick=()=>showHeroSlide(heroIndex-1);
+$('heroNext').onclick=()=>showHeroSlide(heroIndex+1);
+$('heroToggle').onclick=()=>{heroPaused=!heroPaused;updateHeroToggle();syncHeroCarousel()};
+heroMotion.addEventListener?.('change',e=>{if(e.matches){heroPaused=true;updateHeroToggle();syncHeroCarousel()}});
+document.addEventListener('visibilitychange',syncHeroCarousel);
+$('heroSlideCount').textContent='1 / '+heroSlideOrder.length;
+updateHeroToggle();preloadHeroNext();
 
 const pages=['alku','palvelut','galleria','varaus','meista','yhteys'];
 function currentPage(){const page=location.hash.slice(1);return pages.includes(page)?page:'alku'}
@@ -889,6 +983,7 @@ function route(){
   if(!$('admin').hidden)adminView(false);
   pages.forEach(id=>{$(id).hidden=id!==page;$(id).classList.remove('page-enter')});
   if(page==='alku')renderHome();
+  syncHeroCarousel();
   if(page!=='alku')$(page).classList.add('page-enter');
   syncNavigation(page);
   window.scrollTo(0,0);
