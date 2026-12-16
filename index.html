@@ -1062,7 +1062,7 @@ function photoAuthor(p){
  if(name.toLowerCase()==='festim')return name+'in taidonnäyte';
  return 'Taidonnäyte · '+name;
 }
-function photoTitle(p){return photoAuthor(p)+(p.demo?' · demo':'')}
+function photoTitle(p){return photoAuthor(p)}
 function photoCategory(p){return p.category==='beard'?'Parta / hiukset ja parta':'Hiukset'}
 function validPhoto(p){return p&&typeof p.id==='string'&&typeof p.src==='string'&&(/^(assets\/photo-\d+\.webp|data:image\/jpeg;base64,[A-Za-z0-9+/=]+)$/.test(p.src))}
 function portfolioPhotos(){return db.portfolio.filter(validPhoto)}
