@@ -261,6 +261,176 @@ input:not([type=checkbox]),select{border-radius:var(--control-radius);border-col
  .staff-status .action-row{margin-top:7px}
  .move-form{padding:10px}
 }
+/* Tablet-first manager: separate chrome, clear calendar lanes and touch-sized controls. */
+body.admin-mode{background:#f2efe7}
+#admin{padding:0 0 32px;min-height:100vh;min-height:100dvh;background:#f2efe7}
+#admin .wrap{width:100%;max-width:1280px;padding-inline:clamp(14px,3vw,36px)}
+.admin-top{background:#171715;color:#f6f3eb;border-bottom:1px solid #ffffff20}
+.admin-top-inner{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:14px}
+.admin-brand{display:flex;align-items:center;gap:10px;min-width:0}
+.admin-brand img{width:42px;height:42px;object-fit:cover;border-radius:50%;flex:none}
+.admin-brand strong{display:block;font-size:19px;line-height:1.04;letter-spacing:.1em}
+.admin-brand small{display:block;color:var(--gold);font-size:11px;letter-spacing:.16em;margin-top:4px}
+#admin #back{background:transparent;color:var(--gold);border:1px solid #a48a50;min-height:44px;padding:9px 13px;gap:8px;white-space:nowrap;box-shadow:none}
+#admin #back:hover{background:#e6c87615}
+.admin-nav-bg{background:#fffdfa;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:25}
+#admin .adminnav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:0;padding-block:8px;max-width:1280px}
+.admin-tab{display:flex;align-items:center;justify-content:center;gap:8px;background:transparent;border:1px solid transparent;color:#625f55;font-weight:650;font-size:14px;min-width:0;min-height:48px;padding:7px 5px;border-radius:10px;white-space:nowrap;text-overflow:ellipsis}
+.admin-tab svg{width:20px;height:20px;flex:none}
+#admin .adminnav .admin-tab.active{background:#171715;color:var(--gold);border-color:#171715}
+.admin-tab:hover:not(.active){background:#eee9dc;color:var(--ink)}
+.admin-content{padding-top:21px;padding-bottom:24px}
+.admin-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:16px;flex-wrap:wrap}
+#admin .admin-heading h1{font-size:clamp(27px,4vw,36px);line-height:1.05;letter-spacing:-.04em;margin:0}
+.admin-heading p{font-size:12px;color:var(--muted);max-width:100%}
+#admin .adminpanel{border:1px solid #dcd7ca;border-radius:14px;background:#fffdfa;padding:19px;box-shadow:0 3px 12px #24201505;min-width:0}
+#admin .adminpanel h3{margin:0 0 9px;font-size:19px;line-height:1.25;letter-spacing:-.025em;overflow-wrap:anywhere}
+#admin .adminpanel>p{margin:0 0 12px}
+#admin .btn,#admin .danger{min-height:44px;transform:none;box-shadow:none}
+#admin input:not([type=checkbox]),#admin select{width:100%;min-width:0;max-width:100%;height:46px;min-height:46px;padding:9px 10px}
+#admin input[type=checkbox]{width:17px;height:17px;accent-color:#171715;vertical-align:middle}
+#admin label{color:#4d483e;font-size:13px;font-weight:650}
+#admin .error{overflow-wrap:anywhere}
+.calendar-controls{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.calendar-controls label{margin:0 0 6px}
+.week-toolbar{display:grid;grid-template-columns:44px minmax(0,1fr) 44px auto;align-items:center;gap:9px;margin:16px 0 11px}
+.week-toolbar>strong{text-align:center;font-size:15px;line-height:1.25;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+#admin .week-arrow{display:grid;place-items:center;width:44px;padding:0}
+.week-arrow svg{width:22px;height:22px}
+#admin .week-today{padding-inline:13px}
+.admin-week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px;width:100%}
+.admin-day{background:#f7f4ed;border:1px solid #ddd7c8;color:var(--ink);border-radius:10px;display:grid;place-items:center;align-content:center;gap:4px;line-height:1.1;min-width:0;min-height:75px;padding:7px 2px;font-variant-numeric:tabular-nums}
+.admin-day span{font-size:12px;font-weight:500;color:#777165}
+.admin-day strong{font-size:23px}
+.admin-day small{font-size:11px;color:#777165;white-space:nowrap}
+.admin-day.chosen{background:#171715;border-color:#171715;color:var(--gold)}
+.admin-day.chosen span,.admin-day.chosen small{color:#e6c876}
+.admin-day:hover:not(.chosen){border-color:#a48a50;background:#eee7d7}
+#admin .calendar-selector{margin-bottom:14px}
+#admin .admin-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 23px}
+#admin .admin-stats .stat{min-width:0;background:#fffdfa;border-color:#dcd7ca;border-radius:12px;padding:13px 15px;display:grid;gap:6px;align-content:start}
+.admin-stats .stat span{font-size:12px;color:#706b60;line-height:1.25}
+#admin .admin-stats .stat strong{font-size:clamp(17px,3vw,26px);font-variant-numeric:tabular-nums;line-height:1.1;overflow-wrap:anywhere;letter-spacing:-.035em}
+.calendar-day-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 11px;flex-wrap:wrap}
+.calendar-day-head h2{font-size:clamp(19px,2.7vw,25px);line-height:1.15;letter-spacing:-.03em}
+.calendar-day-actions{margin-top:0;gap:7px}
+.calendar-lanes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
+.calendar-lanes.single-lane{grid-template-columns:minmax(0,1fr)}
+#admin .calendar-lane{padding:0;overflow:hidden}
+.lane-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px;background:#f9f6ee;border-bottom:1px solid var(--line)}
+.lane-title{display:flex;align-items:center;gap:9px;min-width:0}
+.lane-avatar{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#e9dfc5;color:#69551f;font-weight:800;font-size:17px;flex:none}
+.lane-title>div{min-width:0}
+#admin .lane-title h3{font-size:17px;margin:0 0 2px;overflow-wrap:anywhere}
+.lane-title .muted{display:block;font-size:12px}
+.lane-count{white-space:nowrap;color:#746640;font-size:12px;font-weight:650}
+.lane-items{padding:11px;display:grid;gap:9px;min-height:116px;align-content:start}
+.lane-empty{margin:auto;min-height:90px;display:grid;place-items:center;color:#6b665b;font-size:13px;text-align:center;padding:12px}
+.cal-appointment{display:grid;grid-template-columns:58px minmax(0,1fr);gap:11px;border:1px solid #ded9cb;border-left:3px solid #ae9050;background:#fffdf9;border-radius:10px;padding:11px;min-width:0}
+.cal-block{border-left-color:#938e83;background:#f5f2eb}
+.cal-time{display:grid;align-content:start;gap:2px;line-height:1.2;font-variant-numeric:tabular-nums}
+.cal-time strong{font-size:17px}
+.cal-time span{font-size:12px;color:var(--muted)}
+.cal-appointment-content{min-width:0;overflow-wrap:anywhere;line-height:1.4}
+.cal-appointment-content>strong{display:block;font-size:15px;line-height:1.25}
+.cal-service{font-size:13px;display:block;color:#6c675d;margin-top:3px}
+.cal-customer{font-size:12px;color:#6c675d;margin-top:6px}
+.cal-customer summary{cursor:pointer;color:#66522a;font-weight:600;min-height:29px;display:list-item;padding-block:4px}
+.cal-customer span{display:block;padding:3px 0}
+#admin .appointment-actions{justify-content:flex-start;gap:7px;margin-top:8px}
+#admin .appointment-actions .btn,#admin .appointment-actions .danger{font-size:12px;padding:8px 10px}
+.admin-move-panel,.admin-disclosure,.calendar-history{margin-top:14px}
+#adminMovePanel{scroll-margin-top:85px}
+.admin-disclosure summary{cursor:pointer;font-size:16px;font-weight:700;color:var(--ink);list-style:none;padding-right:24px;position:relative}
+.admin-disclosure summary::after{content:'+';position:absolute;right:4px;top:-2px;font-size:22px;color:#8b6a2c;line-height:1}
+.admin-disclosure[open] summary::after{content:'−'}
+.admin-disclosure form{margin-top:14px}
+#admin .history-list{padding-top:10px;margin-top:9px}
+#admin .history-list summary{min-height:32px}
+#admin #staffList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:17px 0}
+#admin .staff-row{border:1px solid var(--line);background:#faf7ef;border-radius:12px;padding:14px;min-width:0}
+#admin .staff-row .staff-name-form{gap:7px;grid-template-columns:minmax(0,1fr) auto}
+#admin .staff-row .staff-status{display:grid;justify-content:stretch;gap:9px}
+#admin .staff-row .action-row{gap:7px}
+#admin .staff-row .action-row .btn,#admin .staff-row .action-row .danger{font-size:12px;padding:8px 10px}
+#admin #addStaffForm{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px;align-items:end}
+#admin #addStaffForm label{grid-column:1/-1;margin:0}
+#admin #addStaffForm button{margin:0!important}
+#admin #servicesform .settingsrow{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(64px,.65fr) minmax(64px,.65fr) minmax(100px,.8fr) auto;gap:10px;padding:12px 0;align-items:end}
+#admin #servicesform .settingsrow>div:first-child{grid-column:auto}
+#admin #servicesform .settingsrow label{margin:0 0 5px;font-size:12px}
+#admin #servicesform .settingsrow input,#admin #servicesform .settingsrow select{font-size:14px}
+#admin #servicesform .settingsrow .danger{padding-inline:13px}
+#admin .hoursrow{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line);margin:0}
+#admin .hoursrow label{display:flex;align-items:center;gap:6px;font-size:14px;line-height:1.2}
+#admin .hoursrow input[type=checkbox]{flex:none;margin:0}
+#admin .hoursrow:last-of-type{margin-bottom:14px}
+.hours-head{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;color:var(--muted);font-size:12px;font-weight:650;padding:9px 0 0}
+@media(min-width:1050px){
+ .calendar-lanes:not(.single-lane){grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+}
+@media(max-width:780px){
+ #admin .adminpanel{padding:15px}
+ .calendar-lanes{gap:10px}
+ #admin .calendar-lane{padding:0}
+ #admin #servicesform .settingsrow{grid-template-columns:minmax(0,1.6fr) minmax(60px,.6fr) minmax(64px,.65fr) minmax(90px,.8fr) auto;gap:7px}
+}
+@media(max-width:630px){
+ .admin-nav-bg{position:sticky;top:0}
+ .admin-tab{flex-direction:column;gap:4px;font-size:11px;line-height:1.1;padding:6px 2px;min-height:54px}
+ .admin-tab svg{width:19px;height:19px}
+ #admin .adminnav{gap:4px;padding-block:6px}
+ .admin-top-inner{padding-block:11px}
+ .admin-brand img{width:36px;height:36px}
+ .admin-brand strong{font-size:17px}
+ .admin-brand small{font-size:10px}
+ #admin #back{font-size:12px;padding:8px 10px}
+ .admin-content{padding-top:16px}
+ .admin-heading{gap:4px;margin-bottom:11px}
+ .admin-heading p{font-size:11px}
+ #admin .adminpanel{padding:12px;border-radius:12px}
+ .calendar-controls{gap:8px}
+ .calendar-controls label{font-size:12px}
+ #admin input:not([type=checkbox]),#admin select{font-size:16px;height:46px;min-height:46px;padding-inline:8px}
+ .week-toolbar{grid-template-columns:40px minmax(0,1fr) 40px auto;gap:6px;margin:13px 0 9px}
+ #admin .week-arrow{width:40px;min-height:44px}
+ .week-toolbar>strong{font-size:13px}
+ #admin .week-today{font-size:12px;padding-inline:9px}
+ .admin-week{gap:4px}
+ .admin-day{min-height:68px;border-radius:8px;gap:4px}
+ .admin-day span{font-size:11px}
+ .admin-day strong{font-size:20px}
+ .admin-day small{font-size:9px}
+ #admin .admin-stats{gap:6px;margin-bottom:17px}
+ #admin .admin-stats .stat{padding:9px 8px;gap:5px}
+ .admin-stats .stat span{font-size:10px}
+ #admin .admin-stats .stat strong{font-size:17px}
+ .calendar-day-head{margin-bottom:8px;gap:6px}
+ .calendar-day-head h2{font-size:20px}
+ .calendar-day-actions .btn{font-size:12px;padding:8px 12px}
+ .calendar-lanes{grid-template-columns:minmax(0,1fr)}
+ #admin .calendar-lane{padding:0}
+ .lane-head{padding:12px}
+ .lane-items{padding:9px;min-height:88px}
+ .lane-empty{min-height:66px}
+ .cal-appointment{grid-template-columns:56px minmax(0,1fr);gap:10px;padding:10px}
+ #admin #staffList{grid-template-columns:minmax(0,1fr);gap:10px}
+ #admin #servicesform .settingsrow{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:14px 0}
+ #admin #servicesform .settingsrow>div:first-child{grid-column:1/-1}
+ #admin #servicesform .settingsrow input,#admin #servicesform .settingsrow select{font-size:16px}
+ #admin .hoursrow{gap:6px}
+ #admin .hoursrow label{font-size:12px}
+ #admin .hoursrow input[type=time]{font-size:14px;padding-inline:5px}
+}
+@media(max-width:350px){
+ #admin .admin-content{padding-inline:10px}
+ .calendar-controls{grid-template-columns:1fr}
+ .admin-day strong{font-size:18px}
+ .admin-day small{font-size:8px}
+ .admin-brand{gap:7px}
+ .admin-brand strong{font-size:16px}
+ #admin #back{font-size:11px}
+}
 </style></head><body><div class="demo">ESIKATSELU · Ajanvaraukset ovat testivarauksia, eivät oikeita asiakasvarauksia.</div><header class="nav"><div class="wrap navin"><a class="brand" href="#alku" id="homebrand"><img alt="" src="assets/photo-01.webp"/><span>FESTIM<small>PARTURI · SALO</small></span></a><nav aria-label="Päävalikko" class="links"><a href="#alku">Etusivu</a><a href="#palvelut">Palvelut</a><a href="#galleria">Galleria</a><a href="#meista">Festim</a><a href="#varaus">Ajanvaraus</a><a href="#yhteys">Yhteystiedot</a></nav><a class="btn" href="#varaus" id="navbook">Varaa aika <span aria-hidden="true"><svg class="ui-icon icon-diagonal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19 19 5M8 5h11v11"/></svg></span></a></div></header>
 <main id="public"><div id="alku"><section class="hero"><div class="hero-grid wrap"><div class="hero-copy"><div class="eyebrow">PARTURI / HELSINGINTIE 13 / SALO</div><h1><span>Parturi</span><span class="hero-accent">Festim<span class="dot">.</span></span></h1><p>Terävä leikkaus. Huoliteltu parta. Oma tyyli. Tervetuloa Helsingintielle, ajanvarauksella tai ilman.</p><div class="actions"><a class="btn" href="#varaus">Varaa oma aikasi <span><svg class="ui-icon icon-diagonal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19 19 5M8 5h11v11"/></svg></span></a><a class="textlink" href="#palvelut">Tutustu palveluihin <span><svg class="ui-icon icon-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v15m-6-6 6 6 6-6"/></svg></span></a></div><div class="hero-note"><span class="line"></span> PARTURI FESTIM <span>·</span> SALO</div></div><div class="hero-visual"><div aria-label="Festimin tekemä kihara hiustenleikkaus" class="portrait" role="img" style="--logo:url(assets/photo-02.webp)"></div><div class="visual-grid"></div><div class="visual-label"><span>F / 01</span><span>OMA TYYLI<br/>SALO, FINLAND</span></div><div class="seal"><img alt="Parturi Festimin alkuperäinen logo" src="assets/photo-01.webp"/></div><div class="visual-caption">FESTIMIN TYÖNÄYTE</div></div><a class="scrollcue" href="#palvelut"><i></i> TUTUSTU LIIKKEESEEN</a></div></section><div aria-hidden="true" class="marquee"><div> <span>PARTURI FESTIM</span><b><svg class="ui-icon icon-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 2v20M2 12h20M5 5l14 14m0-14L5 19"/></svg></b><span>HIUKSET &amp; PARTA</span><b><svg class="ui-icon icon-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 2v20M2 12h20M5 5l14 14m0-14L5 19"/></svg></b><span>SALO</span><b><svg class="ui-icon icon-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 2v20M2 12h20M5 5l14 14m0-14L5 19"/></svg></b> <span>PARTURI FESTIM</span><b><svg class="ui-icon icon-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 2v20M2 12h20M5 5l14 14m0-14L5 19"/></svg></b><span>HIUKSET &amp; PARTA</span><b><svg class="ui-icon icon-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 2v20M2 12h20M5 5l14 14m0-14L5 19"/></svg></b><span>SALO</span><b><svg class="ui-icon icon-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 2v20M2 12h20M5 5l14 14m0-14L5 19"/></svg></b> <span>PARTURI FESTIM</span><b><svg class="ui-icon icon-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 2v20M2 12h20M5 5l14 14m0-14L5 19"/></svg></b><span>HIUKSET &amp; PARTA</span><b><svg class="ui-icon icon-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 2v20M2 12h20M5 5l14 14m0-14L5 19"/></svg></b><span>SALO</span><b><svg class="ui-icon icon-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 2v20M2 12h20M5 5l14 14m0-14L5 19"/></svg></b> <span>PARTURI FESTIM</span><b><svg class="ui-icon icon-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 2v20M2 12h20M5 5l14 14m0-14L5 19"/></svg></b><span>HIUKSET &amp; PARTA</span><b><svg class="ui-icon icon-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 2v20M2 12h20M5 5l14 14m0-14L5 19"/></svg></b><span>SALO</span><b><svg class="ui-icon icon-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 2v20M2 12h20M5 5l14 14m0-14L5 19"/></svg></b></div></div>
 <div class="home-more" id="homeMore">
@@ -290,7 +460,11 @@ input:not([type=checkbox]),select{border-radius:var(--control-radius);border-col
 <section class="section" id="palvelut"><div class="wrap reveal"><div class="eyebrow">01 / Palvelut</div><h2>Valitse <em>tyylisi.</em></h2><p class="intro">Valitse itsellesi sopiva palvelu ja varaa aika muutamalla painalluksella. Hinnat ovat alkaen-hintoja.</p><p class="muted">Palvelut, hinnat ja kestot perustuvat Festimin toimittamaan hinnastoon.</p><div class="servicephotos reveal" hidden><a class="phototile" data-pick="cut" href="#varaus"><img alt="Klassinen hiustenleikkaus" loading="lazy" src="assets/photo-03.webp"/><div><small>01 / HIUKSET</small><h3>Hiustenleikkaukset</h3><span>Varaa aika <svg class="ui-icon icon-diagonal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19 19 5M8 5h11v11"/></svg></span></div></a><a class="phototile" data-pick="beardtrim" href="#varaus"><img alt="Siistitty parta ja hiukset" loading="lazy" src="assets/photo-04.webp"/><div><small>02 / PARTA</small><h3>Partapalvelut</h3><span>Varaa aika <svg class="ui-icon icon-diagonal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19 19 5M8 5h11v11"/></svg></span></div></a><a class="phototile" data-pick="combo" href="#varaus"><img alt="Viimeistelty hiustenleikkaus ja parta" loading="lazy" src="assets/photo-05.webp"/><div><small>03 / YHDESSÄ</small><h3>Hiukset &amp; parta</h3><span>Varaa aika <svg class="ui-icon icon-diagonal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19 19 5M8 5h11v11"/></svg></span></div></a></div><div class="servicegrid" id="servicegrid"></div></div></section>
 <section class="section gallery" id="galleria"><div class="wrap"><div class="galleryhead reveal"><div><div class="eyebrow">02 / Työnäytteet</div><h2>Jälki <em>puhuu.</em></h2></div><p>Oikeita leikkauksia ja partatyylejä Festimin liikkeestä. Löydä inspiraatio seuraavaan käyntiisi.</p></div><div aria-label="Suodata kuvia" class="galleryfilters"><button aria-pressed="true" class="active" data-filter="all">Kaikki</button><button aria-pressed="false" data-filter="hair">Hiukset</button><button aria-pressed="false" data-filter="beard">Parta</button></div><div class="gallerygrid"><button aria-label="Avaa työnäyte 1" class="galleryphoto reveal" data-category="hair" data-n="2206"><img alt="Festimin hiustenleikkaus, työnäyte 1" loading="lazy" src="assets/photo-02.webp"/><span>01 / HIUKSET <b><svg class="ui-icon icon-diagonal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19 19 5M8 5h11v11"/></svg></b></span></button><button aria-label="Avaa työnäyte 2" class="galleryphoto reveal" data-category="hair" data-n="2208"><img alt="Festimin hiustenleikkaus, työnäyte 2" loading="lazy" src="assets/photo-03.webp"/><span>02 / HIUKSET <b><svg class="ui-icon icon-diagonal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19 19 5M8 5h11v11"/></svg></b></span></button><button aria-label="Avaa työnäyte 3" class="galleryphoto reveal" data-category="beard" data-n="2213"><img alt="Festimin hiusten ja parran viimeistely, työnäyte 3" loading="lazy" src="assets/photo-05.webp"/><span>03 / HIUKSET &amp; PARTA <b><svg class="ui-icon icon-diagonal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19 19 5M8 5h11v11"/></svg></b></span></button><button aria-label="Avaa työnäyte 4" class="galleryphoto reveal" data-category="hair" data-n="2209"><img alt="Festimin hiustenleikkaus, työnäyte 4" loading="lazy" src="assets/photo-06.webp"/><span>04 / HIUKSET <b><svg class="ui-icon icon-diagonal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19 19 5M8 5h11v11"/></svg></b></span></button><button aria-label="Avaa työnäyte 5" class="galleryphoto reveal" data-category="beard" data-n="2214"><img alt="Festimin hiusten ja parran viimeistely, työnäyte 5" loading="lazy" src="assets/photo-04.webp"/><span>05 / HIUKSET &amp; PARTA <b><svg class="ui-icon icon-diagonal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19 19 5M8 5h11v11"/></svg></b></span></button><button aria-label="Avaa työnäyte 6" class="galleryphoto reveal" data-category="hair" data-n="2210"><img alt="Festimin hiustenleikkaus, työnäyte 6" loading="lazy" src="assets/photo-07.webp"/><span>06 / HIUKSET <b><svg class="ui-icon icon-diagonal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19 19 5M8 5h11v11"/></svg></b></span></button><button aria-label="Avaa työnäyte 7" class="galleryphoto reveal" data-category="hair" data-n="2207"><img alt="Festimin hiustenleikkaus, työnäyte 7" loading="lazy" src="assets/photo-08.webp"/><span>07 / HIUKSET <b><svg class="ui-icon icon-diagonal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19 19 5M8 5h11v11"/></svg></b></span></button><button aria-label="Avaa työnäyte 8" class="galleryphoto reveal" data-category="hair" data-n="2211"><img alt="Festimin hiustenleikkaus, työnäyte 8" loading="lazy" src="assets/photo-09.webp"/><span>08 / HIUKSET <b><svg class="ui-icon icon-diagonal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19 19 5M8 5h11v11"/></svg></b></span></button><button aria-label="Avaa työnäyte 9" class="galleryphoto reveal" data-category="hair" data-n="2212"><img alt="Festimin hiustenleikkaus, työnäyte 9" loading="lazy" src="assets/photo-10.webp"/><span>09 / HIUKSET <b><svg class="ui-icon icon-diagonal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19 19 5M8 5h11v11"/></svg></b></span></button></div></div></section><section class="section booking" id="varaus"><div class="wrap bookinglayout"><div class="reveal"><div class="eyebrow">03 / Oma aika</div><h2>Oma aika.<br/><em>Oma tyyli.</em></h2><p class="intro">Valitse palvelu, tekijä, päivä ja vapaa aika. Ei erillistä sovellusta tai asiakastiliä.</p><div class="notice">Tämä on paikallinen testijärjestelmä. Käytä vain kuvitteellisia yhteystietoja. Oikeita viestejä ei lähetetä.</div><p>Voit myös soittaa: <a href="tel:+358442358123"><strong>044 235 8123</strong></a></p></div><div class="panel"><details class="manage-booking" id="manageBooking"><summary>Onko sinulla jo varaus? Hallitse varausta</summary><p class="muted">Siirrä tai peru testivaraus varauskoodilla ja varauksessa käytetyllä puhelinnumerolla.</p><form id="manageForm"><div class="formrow"><div><label for="manageCode">Varauskoodi</label><input id="manageCode" required maxlength="32" autocomplete="off" placeholder="Varauskoodi"></div><div><label for="managePhone">Puhelinnumero</label><input id="managePhone" required type="tel" autocomplete="off" maxlength="30" placeholder="Puhelinnumero"></div></div><button class="btn outline small" style="margin-top:12px" type="submit">Hae varaus</button></form><div id="manageResult" aria-live="polite"></div></details><div class="steps"><span class="active" id="s1">01 Palvelu</span><span id="s2">02 Aika</span><span id="s3">03 Tiedot</span></div><form id="bookform"><label for="serviceSelect">Palvelu</label><select id="serviceSelect" aria-describedby="serviceMeta" required=""></select><p class="muted" id="serviceMeta"></p><label for="providerSelect">Tekijä</label><select id="providerSelect" required></select><label for="date">Päivä</label><input id="date" required="" type="date"/><div aria-label="Valitse päivä" class="daynav" id="daynav"></div><label>Vapaat ajat</label><div class="timeparts" id="timeparts" aria-label="Kellonajan rajaus"></div><div class="slots" id="slots"></div><p aria-live="polite" class="muted" id="slotmsg"></p><div hidden="" id="details"><div class="summary" id="summary"></div><label for="customer">Nimi (testitieto)</label><input autocomplete="off" id="customer" maxlength="80" placeholder="Testi Asiakas" required=""/><label for="phone">Puhelin (testitieto)</label><input autocomplete="off" id="phone" maxlength="30" placeholder="040 000 0000" required="" type="tel"/><label for="email">Sähköposti (valinnainen)</label><input autocomplete="off" id="email" maxlength="120" placeholder="testi@example.com" type="email"/><p class="muted">Tiedot tallentuvat vain tämän selaimen demoon.</p><button class="btn" style="width:100%;margin-top:16px" type="submit">Vahvista testivaraus <svg class="ui-icon icon-diagonal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19 19 5M8 5h11v11"/></svg></button></div><p class="error" id="bookerror" role="alert"></p></form><div aria-live="polite" class="success" hidden="" id="confirm"></div></div></div></section>
 <section class="section" id="meista"><div class="wrap aboutgrid reveal"><div><div class="eyebrow">04 / Festim</div><h2>Paikallinen.<br/><em>Persoonallinen.</em></h2><p class="intro">Parturi Festim palvelee Helsingintiellä. Tutustu palveluihin ja valitse sinulle sopiva aika, tai ota yhteyttä suoraan liikkeeseen.</p><div class="actions"><a class="btn outline" href="https://www.facebook.com/share/1EJ9RxceJh/?mibextid=wwXIfr" rel="noopener" target="_blank">Festim Facebookissa <svg class="ui-icon icon-diagonal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19 19 5M8 5h11v11"/></svg></a></div></div><img alt="Festimin oma mainoskuva: Helsingintie 13, Salo, puhelin 044 235 8123" class="banner" src="assets/photo-11.webp"/></div></section><section class="section contact" id="yhteys"><div class="wrap contactgrid"><div><div class="eyebrow" style="color:var(--gold)">05 / Yhteystiedot</div><h2>Nähdään<br/><em>Festimillä.</em></h2><p class="intro">Parturi Festim · Helsingintie 13, 24100 Salo</p><div class="actions"><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Helsingintie+13+Salo" rel="noopener" style="color:var(--ink)" target="_blank">Reittiohjeet <svg class="ui-icon icon-diagonal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19 19 5M8 5h11v11"/></svg></a></div></div><div><h3>Aukioloajat</h3><div id="contactHours"></div><h3>Soita</h3><a href="tel:+358442358123">044 235 8123</a></div></div></section></main>
-<main class="admin" hidden="" id="admin"><div class="wrap"><div class="eyebrow">Festim / Hallinta</div><h1>Oma parturi, oma kalenteri.</h1><p class="intro">Paikallinen demo – ei kirjautumissuojausta eikä oikeita asiakastietoja.</p><div class="adminnav"><button class="btn outline active" data-tab="calendar">Kalenteri</button><button class="btn outline" data-tab="services">Palvelut ja hinnat</button><button class="btn outline" data-tab="staff">Tekijät</button><button class="btn outline" data-tab="hours">Työajat</button><button class="btn outline" id="back">Takaisin sivustolle</button></div><div id="adminbody"></div></div></main>
+<main class="admin" hidden="" id="admin">
+ <div class="admin-top"><div class="wrap admin-top-inner"><div class="admin-brand"><img src="assets/photo-01.webp" alt=""><div><strong>FESTIM</strong><small>HALLINTA</small></div></div><button class="btn outline small" type="button" id="back"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m6-6-6 6 6 6"/></svg> Sivustolle</button></div></div>
+ <div class="admin-nav-bg"><nav class="wrap adminnav" aria-label="Hallinnan valikko"><button type="button" class="admin-tab active" data-tab="calendar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18"/></svg><span>Kalenteri</span></button><button type="button" class="admin-tab" data-tab="staff"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2m1-15a3 3 0 0 1 0 6m2 3a5 5 0 0 1 3 4v2"/></svg><span>Tekijät</span></button><button type="button" class="admin-tab" data-tab="services"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h13M7 10h13M7 16h13M3 4h.01M3 10h.01M3 16h.01"/></svg><span>Palvelut</span></button><button type="button" class="admin-tab" data-tab="hours"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Työajat</span></button></nav></div>
+ <div class="wrap admin-content"><div class="admin-heading"><h1 id="adminTitle">Kalenteri</h1><p>Demo · vain kuvitteelliset asiakastiedot</p></div><div id="adminbody"></div></div>
+</main>
 <footer class="footer">
  <div class="wrap">
   <div class="footer-info">
@@ -516,21 +690,48 @@ function renderAdminCalendar(body){
  const cancelled=db.bookings.filter(b=>calendarMatch(b)&&b.status==='cancelled');
  const moved=db.bookings.flatMap(b=>(b.history||[]).filter(calendarMatch).map(old=>({b,old})));
  const blockProvider=staff(adminStaffId)?.active?adminStaffId:activeStaff()[0]?.id;
+ const todayDate=now().date,weekStart=nextDate(adminDate,-((day(adminDate)+6)%7));
+ const week=Array.from({length:7},(_,i)=>{
+  const date=nextDate(weekStart,i),count=db.bookings.filter(b=>b.date===date&&b.status==='active'&&(adminStaffId==='any'||b.staffId===adminStaffId)).length;
+  return {date,count};
+ });
+ const columns=adminStaffId==='any'?db.staff.filter(p=>p.active||all.some(b=>b.staffId===p.id)):[staff(adminStaffId)].filter(Boolean);
+ function appointmentCard(b){
+  return `<article class="cal-appointment ${b.type==='block'?'cal-block':''}"><div class="cal-time"><strong>${clock(b.start)}</strong><span>${clock(b.end)}</span></div><div class="cal-appointment-content"><strong>${esc(b.type==='block'?b.label:b.name)}</strong><span class="cal-service">${b.type==='block'?'Kalenteriestäminen':esc(b.service)}</span>${b.type==='booking'?`<details class="cal-customer"><summary>Varauksen tiedot</summary><span>${esc(b.phone)}${b.email?'<br>'+esc(b.email):''}<br>Koodi: ${esc(b.code)}</span></details>`:''}<div class="action-row appointment-actions">${b.type==='booking'&&futureBooking(b)?`<button class="btn outline small" data-move="${esc(b.id)}">Siirrä</button>`:''}<button class="danger" data-remove="${esc(b.id)}" data-kind="${b.type}">${b.type==='block'?'Poista esto':'Peru varaus'}</button></div></div></article>`;
+ }
  body.innerHTML=`
- <div class="adminpanel calendar-selector"><div class="formrow"><div><label for="adminStaff">Tekijän kalenteri</label><select id="adminStaff">${adminCalendarOptions()}</select></div><div><label for="admdate">Kalenterin päivä</label><input type="date" id="admdate" value="${esc(adminDate)}"></div></div><div class="action-row"><button class="btn outline small" id="prevday">Edellinen päivä</button><button class="btn outline small" id="nextday">Seuraava päivä</button><button class="btn outline small" id="today">Tänään</button></div></div>
- <div class="stats"><div class="stat"><strong>${bs.length}</strong>Varauksia päivälle</div><div class="stat"><strong>${euro(bs.reduce((a,b)=>a+b.price,0))}</strong>Varausten arvo</div><div class="stat"><strong>${blocks.length}</strong>Kalenteriestettä</div></div>
- <div class="adminpanel"><h3>${esc(displayDate(adminDate))}</h3>
- ${all.length?all.map(b=>`<div class="appointment"><time>${clock(b.start)}<span class="muted">${clock(b.end)}</span></time><div><strong>${esc(b.type==='block'?b.label:b.name)}</strong><span class="muted">${esc(staffName(b.staffId))} · ${b.type==='block'?'Kalenteriestäminen':`${esc(b.service)} · ${esc(b.phone)}<br>${esc(b.email)}<br>Koodi: ${esc(b.code)}`}</span></div><div class="action-row appointment-actions">${b.type==='booking'&&futureBooking(b)?`<button class="btn outline small" data-move="${esc(b.id)}">Siirrä</button>`:''}<button class="danger" data-remove="${esc(b.id)}" data-kind="${b.type}">${b.type==='block'?'Poista esto':'Peru varaus'}</button></div></div>`).join(''):'<p class="muted">Ei varauksia tai estoja tälle päivälle.</p>'}
- <div id="adminMovePanel"></div>
- ${blockProvider?`<h3>Lisää tauko / poissaolo</h3><form id="blockform"><label for="blockStaff">Tekijä</label><select id="blockStaff">${staffOptions(blockProvider,false)}</select><div class="formrow"><div><label for="blockstart">Alkaa</label><input id="blockstart" type="time" required value="12:00"></div><div><label for="blockend">Päättyy</label><input id="blockend" type="time" required value="13:00"></div></div><label for="blocklabel">Merkintä</label><input id="blocklabel" required maxlength="80" value="Tauko"><p class="error" id="blockerror"></p><button class="btn small" style="margin-top:12px">Estä aika</button></form>`:''}
- <details class="history-list"><summary>Perutut varaukset (${cancelled.length})</summary>${cancelled.length?cancelled.map(b=>`<p class="muted">${clock(b.start)} · ${esc(b.name)} · ${esc(bookingStaffName(b))} · ${esc(b.service)} · ${b.cancelledBy==='customer'?'Asiakas perui':'Hallinnasta peruttu'}</p>`).join(''):'<p class="muted">Ei peruutuksia.</p>'}</details>
- <details class="history-list"><summary>Siirretyt varaukset (${moved.length})</summary>${moved.length?moved.map(({b,old})=>`<p class="muted">${clock(old.start)} · ${esc(b.name)} · ${esc(old.staffName||staffName(old.staffId))} → ${esc(displayDate(b.date))} klo ${clock(b.start)} · ${esc(bookingStaffName(b))}</p>`).join(''):'<p class="muted">Ei siirrettyjä varauksia.</p>'}</details>
- </div>`;
+ <section class="adminpanel calendar-selector" aria-label="Kalenterin päivämäärä ja tekijä">
+  <div class="calendar-controls">
+   <div><label for="adminStaff">Tekijän kalenteri</label><select id="adminStaff">${adminCalendarOptions()}</select></div>
+   <div><label for="admdate">Siirry päivään</label><input type="date" id="admdate" value="${esc(adminDate)}"></div>
+  </div>
+  <div class="week-toolbar">
+   <button class="btn outline small week-arrow" id="prevweek" aria-label="Edellinen viikko"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
+   <strong>${Number(weekStart.slice(8))}.${Number(weekStart.slice(5,7))}. – ${Number(week[6].date.slice(8))}.${Number(week[6].date.slice(5,7))}.${week[6].date.slice(0,4)}</strong>
+   <button class="btn outline small week-arrow" id="nextweek" aria-label="Seuraava viikko"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+   <button class="btn outline small week-today" id="today">Tänään</button>
+  </div>
+  <div class="admin-week" aria-label="Viikon päivät">${week.map(({date,count})=>`<button class="admin-day ${date===adminDate?'chosen':''}" data-admin-day="${date}" aria-pressed="${date===adminDate}" aria-label="${esc(displayDate(date))}, ${count} varausta"><span>${names[day(date)]}</span><strong>${Number(date.slice(8))}</strong><small>${count?count+' var.':'–'}</small></button>`).join('')}</div>
+ </section>
+ <div class="stats admin-stats"><div class="stat"><span>Varauksia</span><strong>${bs.length}</strong></div><div class="stat"><span>Varausten arvo</span><strong>${euro(bs.reduce((a,b)=>a+b.price,0))}</strong></div><div class="stat"><span>Taukoja / estoja</span><strong>${blocks.length}</strong></div></div>
+ <div class="calendar-day-head"><h2>${esc(displayDate(adminDate))}</h2><div class="action-row calendar-day-actions"><button class="btn outline small" id="prevday" aria-label="Edellinen päivä">Edellinen</button><button class="btn outline small" id="nextday" aria-label="Seuraava päivä">Seuraava</button></div></div>
+ <div class="calendar-lanes${columns.length<=1?' single-lane':''}">${columns.length?columns.map(p=>{
+  const items=all.filter(b=>b.staffId===p.id),bookings=items.filter(b=>b.type==='booking').length,h=p.hours[day(adminDate)];
+  return `<section class="adminpanel calendar-lane"><div class="lane-head"><div class="lane-title"><span class="lane-avatar" aria-hidden="true">${esc(p.name.slice(0,1).toUpperCase())}</span><div><h3>${esc(p.name)}</h3><span class="muted">${p.active?(h?hoursLabel([h]):'Ei työpäivää'):'Poistettu ajanvarauksesta'}</span></div></div><span class="lane-count">${bookings} var.</span></div><div class="lane-items">${items.length?items.map(appointmentCard).join(''):'<p class="lane-empty">Ei varauksia tai estoja</p>'}</div></section>`
+ }).join(''):'<section class="adminpanel"><p class="muted">Ei aktiivisia tekijöitä. Lisää tekijä Tekijät-välilehdellä.</p></section>'}</div>
+ <div id="adminMovePanel" class="adminpanel admin-move-panel" hidden></div>
+ ${blockProvider?`<details class="adminpanel admin-disclosure" id="blockDetails"><summary>Lisää tauko tai poissaolo</summary><form id="blockform"><label for="blockStaff">Tekijä</label><select id="blockStaff">${staffOptions(blockProvider,false)}</select><div class="formrow"><div><label for="blockstart">Alkaa</label><input id="blockstart" type="time" required value="12:00"></div><div><label for="blockend">Päättyy</label><input id="blockend" type="time" required value="13:00"></div></div><label for="blocklabel">Merkintä</label><input id="blocklabel" required maxlength="80" value="Tauko"><p class="error" id="blockerror"></p><button class="btn small" style="margin-top:12px">Estä aika</button></form></details>`:''}
+ <section class="adminpanel calendar-history"><h3>Varaushistoria</h3><details class="history-list"><summary>Perutut varaukset (${cancelled.length})</summary>${cancelled.length?cancelled.map(b=>`<p class="muted">${clock(b.start)} · ${esc(b.name)} · ${esc(bookingStaffName(b))} · ${esc(b.service)} · ${b.cancelledBy==='customer'?'Asiakas perui':'Hallinnasta peruttu'}</p>`).join(''):'<p class="muted">Ei peruutuksia.</p>'}</details>
+ <details class="history-list"><summary>Siirretyt varaukset (${moved.length})</summary>${moved.length?moved.map(({b,old})=>`<p class="muted">${clock(old.start)} · ${esc(b.name)} · ${esc(old.staffName||staffName(old.staffId))} → ${esc(displayDate(b.date))} klo ${clock(b.start)} · ${esc(bookingStaffName(b))}</p>`).join(''):'<p class="muted">Ei siirrettyjä varauksia.</p>'}</details></section>
+ `;
  $('adminStaff').onchange=e=>{adminStaffId=e.target.value;renderAdmin()};
  $('admdate').onchange=e=>{if(e.target.value){adminDate=e.target.value;renderAdmin()}};
  $('prevday').onclick=()=>{adminDate=nextDate(adminDate,-1);renderAdmin()};
  $('nextday').onclick=()=>{adminDate=nextDate(adminDate,1);renderAdmin()};
+ $('prevweek').onclick=()=>{adminDate=nextDate(adminDate,-7);renderAdmin()};
+ $('nextweek').onclick=()=>{adminDate=nextDate(adminDate,7);renderAdmin()};
  $('today').onclick=()=>{adminDate=now().date;renderAdmin()};
+ body.querySelectorAll('[data-admin-day]').forEach(b=>b.onclick=()=>{adminDate=b.dataset.adminDay;renderAdmin()});
  body.querySelectorAll('[data-remove]').forEach(button=>button.onclick=()=>{
   if(!confirm(button.dataset.kind==='block'?'Poistetaanko esto?':'Perutaanko testivaraus? Aika vapautuu muiden varattavaksi.'))return;
   reload();
@@ -542,7 +743,7 @@ function renderAdminCalendar(body){
   const id=button.dataset.move,container=$('adminMovePanel');
   const booking=db.bookings.find(b=>b.id===id);
   if(!booking)return;
-  container.innerHTML=`<h3>Siirrä varausta</h3>${bookingInfo(booking)}<div id="adminMoveEditor"></div>`;
+  container.hidden=false;container.innerHTML=`<h3>Siirrä varausta</h3>${bookingInfo(booking)}<div id="adminMoveEditor"></div>`;
   mountMoveEditor($('adminMoveEditor'),id,'admin',changed=>{
    if(changed){const current=db.bookings.find(b=>b.id===id);if(current){adminDate=current.date;if(adminStaffId!=='any')adminStaffId=current.staffId}}
    renderAdmin();
@@ -586,7 +787,7 @@ function renderHoursAdmin(body){
  if(!staff(hoursStaffId))hoursStaffId=activeStaff()[0]?.id||db.staff[0]?.id;
  const p=staff(hoursStaffId);
  if(!p){body.innerHTML='<div class="adminpanel"><p>Lisää ensin tekijä Tekijät-välilehdellä.</p></div>';return}
- body.innerHTML=`<div class="adminpanel"><h3>Tekijän viikoittaiset työajat</h3><label for="hoursStaff">Tekijä</label><select id="hoursStaff">${staffOptions(p.id,false,true)}</select><p class="muted">Liikkeen julkiset aukioloajat muodostuvat aktiivisten tekijöiden työajoista. Aiemmat varaukset eivät peruunnu automaattisesti.</p><form id="hoursform">${[1,2,3,4,5,6,0].map(i=>`<div class="hoursrow"><label><input type="checkbox" id="on${i}" ${p.hours[i]?'checked':''}>${names[i]} töissä</label><input type="time" aria-label="${names[i]} alkaa" id="from${i}" required value="${p.hours[i]?.[0]||'10:00'}"><input type="time" aria-label="${names[i]} päättyy" id="to${i}" required value="${p.hours[i]?.[1]||'18:00'}"></div>`).join('')}<button class="btn small">Tallenna työajat</button><p id="hourmsg" class="muted"></p></form></div>`;
+ body.innerHTML=`<div class="adminpanel"><h3>Tekijän viikoittaiset työajat</h3><label for="hoursStaff">Tekijä</label><select id="hoursStaff">${staffOptions(p.id,false,true)}</select><p class="muted">Liikkeen julkiset aukioloajat muodostuvat aktiivisten tekijöiden työajoista. Aiemmat varaukset eivät peruunnu automaattisesti.</p><form id="hoursform"><div class="hours-head"><span>Päivä</span><span>Alkaa</span><span>Päättyy</span></div>${[1,2,3,4,5,6,0].map(i=>`<div class="hoursrow"><label><input type="checkbox" id="on${i}" ${p.hours[i]?'checked':''}>${names[i]} töissä</label><input type="time" aria-label="${names[i]} alkaa" id="from${i}" required value="${p.hours[i]?.[0]||'10:00'}"><input type="time" aria-label="${names[i]} päättyy" id="to${i}" required value="${p.hours[i]?.[1]||'18:00'}"></div>`).join('')}<button class="btn small">Tallenna työajat</button><p id="hourmsg" class="muted"></p></form></div>`;
  $('hoursStaff').onchange=e=>{hoursStaffId=e.target.value;renderAdmin()};
  $('hoursform').onsubmit=e=>{
   e.preventDefault();reload();const current=staff(hoursStaffId);if(!current)return;
@@ -597,8 +798,8 @@ function renderHoursAdmin(body){
   current.hours=h;store();$('hourmsg').textContent='Työajat tallennettu.';
  };
 }
-function adminView(on){$('public').hidden=on;$('admin').hidden=!on;$('mobilebook').hidden=on;$('navbook').hidden=on;document.querySelector('.links').hidden=on;window.scrollTo(0,0);if(on){reload();renderAdmin()}else{reload();renderServices();resetSelection()}}$('adminopen').onclick=()=>adminView(true);$('back').onclick=()=>adminView(false);$('homebrand').onclick=()=>{if(!$('admin').hidden)adminView(false)};document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;renderAdmin()});function renderAdmin(){
- document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));
+function adminView(on){$('public').hidden=on;$('admin').hidden=!on;$('mobilebook').hidden=on;$('navbook').hidden=on;document.querySelector('.links').hidden=on;document.querySelector('header.nav').hidden=on;document.querySelector('.demo').hidden=on;document.querySelector('footer.footer').hidden=on;document.body.classList.toggle('admin-mode',on);window.scrollTo(0,0);if(on){reload();renderAdmin()}else{reload();renderServices();resetSelection()}}$('adminopen').onclick=()=>adminView(true);$('back').onclick=()=>adminView(false);$('homebrand').onclick=()=>{if(!$('admin').hidden)adminView(false)};document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;renderAdmin();window.scrollTo(0,0)});function renderAdmin(){
+ document.querySelectorAll('[data-tab]').forEach(b=>{const active=b.dataset.tab===tab;b.classList.toggle('active',active);if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});$('adminTitle').textContent=({calendar:'Kalenteri',staff:'Tekijät',services:'Palvelut ja hinnat',hours:'Työajat'})[tab]||'Hallinta';
  const body=$('adminbody');
  if(tab==='calendar'){renderAdminCalendar(body)}
  else if(tab==='staff'){renderStaffAdmin(body)}
@@ -641,4 +842,5 @@ window.addEventListener('pageshow',()=>syncNavigation(currentPage()));
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const page=a.getAttribute('href').slice(1);if(!pages.includes(page))return;e.preventDefault();if(a.dataset.homeFilter){document.querySelector('[data-filter="'+a.dataset.homeFilter+'"]')?.click()}navigateTo(page);});
 $('back').onclick=()=>{adminView(false);route()};$('homebrand').onclick=null;route();
 </script></body></html>
+
 
