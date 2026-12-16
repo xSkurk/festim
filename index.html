@@ -431,6 +431,17 @@ body.admin-mode{background:#f2efe7}
  .admin-brand strong{font-size:16px}
  #admin #back{font-size:11px}
 }
+
+/* Show unavailable start times rather than hiding them, with a readable disabled state. */
+#slots .slot{gap:2px;line-height:1.05}
+#slots .slot:disabled{display:grid;opacity:1;background:#e8e5de;color:#746f65;border-color:#d6d1c5;cursor:not-allowed;box-shadow:none}
+#slots .slot:disabled:hover{background:#e8e5de;color:#746f65;border-color:#d6d1c5}
+#slots .slot-unavailable small{font-size:10px;font-weight:500;line-height:1.05;color:#746f65;white-space:nowrap}
+#slotmsg{line-height:1.45}
+.history-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+#admin .history-head h3{margin:0}
+.seed-note{margin-top:12px!important}
+@media(max-width:350px){#slots .slot-unavailable small{font-size:9px}}
 </style></head><body><div class="demo">ESIKATSELU · Ajanvaraukset ovat testivarauksia, eivät oikeita asiakasvarauksia.</div><header class="nav"><div class="wrap navin"><a class="brand" href="#alku" id="homebrand"><img alt="" src="assets/photo-01.webp"/><span>FESTIM<small>PARTURI · SALO</small></span></a><nav aria-label="Päävalikko" class="links"><a href="#alku">Etusivu</a><a href="#palvelut">Palvelut</a><a href="#galleria">Galleria</a><a href="#meista">Festim</a><a href="#varaus">Ajanvaraus</a><a href="#yhteys">Yhteystiedot</a></nav><a class="btn" href="#varaus" id="navbook">Varaa aika <span aria-hidden="true"><svg class="ui-icon icon-diagonal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19 19 5M8 5h11v11"/></svg></span></a></div></header>
 <main id="public"><div id="alku"><section class="hero"><div class="hero-grid wrap"><div class="hero-copy"><div class="eyebrow">PARTURI / HELSINGINTIE 13 / SALO</div><h1><span>Parturi</span><span class="hero-accent">Festim<span class="dot">.</span></span></h1><p>Terävä leikkaus. Huoliteltu parta. Oma tyyli. Tervetuloa Helsingintielle, ajanvarauksella tai ilman.</p><div class="actions"><a class="btn" href="#varaus">Varaa oma aikasi <span><svg class="ui-icon icon-diagonal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19 19 5M8 5h11v11"/></svg></span></a><a class="textlink" href="#palvelut">Tutustu palveluihin <span><svg class="ui-icon icon-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v15m-6-6 6 6 6-6"/></svg></span></a></div><div class="hero-note"><span class="line"></span> PARTURI FESTIM <span>·</span> SALO</div></div><div class="hero-visual"><div aria-label="Festimin tekemä kihara hiustenleikkaus" class="portrait" role="img" style="--logo:url(assets/photo-02.webp)"></div><div class="visual-grid"></div><div class="visual-label"><span>F / 01</span><span>OMA TYYLI<br/>SALO, FINLAND</span></div><div class="seal"><img alt="Parturi Festimin alkuperäinen logo" src="assets/photo-01.webp"/></div><div class="visual-caption">FESTIMIN TYÖNÄYTE</div></div><a class="scrollcue" href="#palvelut"><i></i> TUTUSTU LIIKKEESEEN</a></div></section><div aria-hidden="true" class="marquee"><div> <span>PARTURI FESTIM</span><b><svg class="ui-icon icon-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 2v20M2 12h20M5 5l14 14m0-14L5 19"/></svg></b><span>HIUKSET &amp; PARTA</span><b><svg class="ui-icon icon-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 2v20M2 12h20M5 5l14 14m0-14L5 19"/></svg></b><span>SALO</span><b><svg class="ui-icon icon-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 2v20M2 12h20M5 5l14 14m0-14L5 19"/></svg></b> <span>PARTURI FESTIM</span><b><svg class="ui-icon icon-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 2v20M2 12h20M5 5l14 14m0-14L5 19"/></svg></b><span>HIUKSET &amp; PARTA</span><b><svg class="ui-icon icon-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 2v20M2 12h20M5 5l14 14m0-14L5 19"/></svg></b><span>SALO</span><b><svg class="ui-icon icon-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 2v20M2 12h20M5 5l14 14m0-14L5 19"/></svg></b> <span>PARTURI FESTIM</span><b><svg class="ui-icon icon-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 2v20M2 12h20M5 5l14 14m0-14L5 19"/></svg></b><span>HIUKSET &amp; PARTA</span><b><svg class="ui-icon icon-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 2v20M2 12h20M5 5l14 14m0-14L5 19"/></svg></b><span>SALO</span><b><svg class="ui-icon icon-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 2v20M2 12h20M5 5l14 14m0-14L5 19"/></svg></b> <span>PARTURI FESTIM</span><b><svg class="ui-icon icon-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 2v20M2 12h20M5 5l14 14m0-14L5 19"/></svg></b><span>HIUKSET &amp; PARTA</span><b><svg class="ui-icon icon-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 2v20M2 12h20M5 5l14 14m0-14L5 19"/></svg></b><span>SALO</span><b><svg class="ui-icon icon-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 2v20M2 12h20M5 5l14 14m0-14L5 19"/></svg></b></div></div>
 <div class="home-more" id="homeMore">
@@ -595,21 +606,71 @@ function renderHome(){
     requestAnimationFrame(()=>{if(!$('details').hidden)$('details').scrollIntoView({block:'start',behavior:'smooth'})});
   }
 }
+function plannedTimesFor(date,duration,choice){
+ const n=now(),out=new Set();
+ if(!date||!Number.isFinite(duration)||duration<=0||date<n.date||date>nextDate(n.date,90))return [];
+ const people=choice==='any'?activeStaff():activeStaff().filter(p=>p.id===choice);
+ for(const p of people){
+  const h=p.hours[day(date)];if(!h)continue;
+  for(let t=mins(h[0]);t+duration<=mins(h[1]);t+=5)if(date!==n.date||t>n.mins)out.add(t);
+ }
+ return [...out].sort((a,b)=>a-b);
+}
+function slotStatus(date,start,duration,choice){
+ if(pickProvider(date,start,duration,choice))return 'free';
+ const people=choice==='any'?activeStaff():activeStaff().filter(p=>p.id===choice);
+ const staffed=people.filter(p=>{const h=p.hours[day(date)];return h&&start>=mins(h[0])&&start+duration<=mins(h[1])&&(start-mins(h[0]))%5===0});
+ return staffed.some(p=>db.bookings.some(b=>b.staffId===p.id&&b.date===date&&b.status==='active'&&start<b.end&&start+duration>b.start))?'booked':'blocked';
+}
+function seedDemoBookings(force=false){
+ if(db.demoSeedVersion===1&&!force)return 0;
+ const people=activeStaff().filter(p=>['festim','euron'].includes(p.id));
+ const svc=service('cut')||db.services[0];
+ let added=0,days=0;
+ if(svc&&people.length){
+  const today=now().date;
+  function add(p,date,start,key){
+   if(db.bookings.some(b=>b.demoSeedKey===key)||!available(date,start,svc.duration,p.id))return;
+   const b={id:uid(),date,start,end:start+svc.duration,duration:svc.duration,staffId:p.id,staffName:p.name,serviceId:svc.id,service:svc.name,price:svc.price,name:'Esimerkkiasiakas',phone:'0400000000',email:'',status:'active',history:[],demoSeed:true,demoSeedKey:key};
+   b.code=newCode(db.bookings,b.id);db.bookings.push(b);added++;
+  }
+  for(let offset=1;offset<=10&&days<3;offset++){
+   const date=nextDate(today,offset),working=people.filter(p=>p.hours[day(date)]);
+   if(!working.length)continue;
+   days++;
+   // Shared bookings make reserved times apparent even when "Kuka tahansa" is selected.
+   for(const [index,target] of [630,795].entries()){
+    const candidates=timesFor(date,svc.duration,working[0].id).filter(t=>working.every(p=>available(date,t,svc.duration,p.id)));
+    candidates.sort((a,b)=>Math.abs(a-target)-Math.abs(b-target));
+    if(candidates.length)for(const p of working)add(p,date,candidates[0],`${date}:${p.id}:shared-${index}`);
+   }
+   for(const [index,p] of working.entries()){
+    const candidates=timesFor(date,svc.duration,p.id),target=index%2===0?690:900;
+    candidates.sort((a,b)=>Math.abs(a-target)-Math.abs(b-target));
+    if(candidates.length)add(p,date,candidates[0],`${date}:${p.id}:individual`);
+   }
+  }
+ }
+ db.demoSeedVersion=1;store();return added;
+}
 function renderSlots(){
  renderDaynav();
  const d=$('date').value,s=service($('serviceSelect').value),choice=$('providerSelect').value;
  $('serviceMeta').textContent=s?`${s.duration} min · alk. ${euro(s.price)}`:'';
- const times=s?timesFor(d,s.duration,choice):[];
+ const planned=s?plannedTimesFor(d,s.duration,choice):[];
+ const statuses=new Map(planned.map(t=>[t,slotStatus(d,t,s.duration,choice)]));
+ const times=planned.filter(t=>statuses.get(t)==='free');
  if(!times.includes(selected))selected=null;
- const parts=[['am','–12',0,720],['mid','12–15',720,900],['pm','15–',900,1440]].filter(p=>times.some(t=>t>=p[2]&&t<p[3]));
- if(!parts.some(p=>p[0]===timePart))timePart=parts[0]?.[0]||'all';
+ const parts=[['am','–12',0,720],['mid','12–15',720,900],['pm','15–',900,1440]].filter(p=>planned.some(t=>t>=p[2]&&t<p[3]));
+ if(!parts.some(p=>p[0]===timePart))timePart=parts.find(p=>times.some(t=>t>=p[2]&&t<p[3]))?.[0]||parts[0]?.[0]||'all';
  $('timeparts').style.setProperty('--part-count',Math.max(1,parts.length));
- $('timeparts').innerHTML=parts.map(p=>{const ts=times.filter(t=>t>=p[2]&&t<p[3]);const start=p[0]==='am'?Math.floor(ts[0]/60):p[2]/60;const end=p[0]==='pm'?Math.ceil((ts[ts.length-1]+s.duration)/60):p[3]/60;return `<button type="button" class="daychip ${timePart===p[0]?'chosen':''}" data-part="${p[0]}" aria-pressed="${timePart===p[0]}">${start}–${end}</button>`}).join('');
+ $('timeparts').innerHTML=parts.map(p=>{const ts=planned.filter(t=>t>=p[2]&&t<p[3]);const start=p[0]==='am'?Math.floor(ts[0]/60):p[2]/60;const end=p[0]==='pm'?Math.ceil((ts[ts.length-1]+s.duration)/60):p[3]/60;return `<button type="button" class="daychip ${timePart===p[0]?'chosen':''}" data-part="${p[0]}" aria-pressed="${timePart===p[0]}">${start}–${end}</button>`}).join('');
  $('timeparts').querySelectorAll('button').forEach(b=>b.onclick=()=>{timePart=b.dataset.part;renderSlots()});
  const part=parts.find(p=>p[0]===timePart);
- $('slots').innerHTML=times.filter(t=>!part||(t>=part[2]&&t<part[3])).map(t=>`<button type="button" class="slot ${selected===t?'selected':''}" data-time="${t}" aria-pressed="${selected===t}">${clock(t)}</button>`).join('');
- $('slotmsg').textContent=times.length?'Valitse yksi vapaista ajoista.':activeStaff().length?'Ei vapaita aikoja valittuna päivänä. Kokeile toista päivää tai tekijää.':'Ajanvaraus ei ole tällä hetkellä käytettävissä.';
- $('slots').querySelectorAll('button').forEach(b=>b.onclick=()=>{selected=+b.dataset.time;$('confirm').hidden=true;renderSlots();$('details').scrollIntoView({block:'start',behavior:'smooth'})});
+ const shown=planned.filter(t=>!part||(t>=part[2]&&t<part[3]));
+ $('slots').innerHTML=shown.map(t=>{const status=statuses.get(t),free=status==='free',label=status==='booked'?'Varattu':'Ei vapaa';return `<button type="button" class="slot ${selected===t?'selected':''} ${free?'':'slot-unavailable'}" data-time="${t}" aria-pressed="${selected===t}" ${free?'':`disabled aria-label="${clock(t)}, ${label}"`}><span>${clock(t)}</span>${free?'':`<small>${label}</small>`}</button>`}).join('');
+ $('slotmsg').textContent=!activeStaff().length?'Ajanvaraus ei ole tällä hetkellä käytettävissä.':!shown.length?'Ei vapaita aikoja valittuna päivänä. Kokeile toista päivää tai tekijää.':shown.some(t=>statuses.get(t)==='free')?(shown.some(t=>statuses.get(t)!=='free')?'Valitse vapaa aika. Harmaat ajat eivät ole varattavissa.':'Valitse yksi vapaista ajoista.'):'Kaikki tämän aikajakson ajat ovat varattuja tai estettyjä. Valitse toinen aikajakso, päivä tai tekijä.';
+ $('slots').querySelectorAll('button:not(:disabled)').forEach(b=>b.onclick=()=>{selected=+b.dataset.time;$('confirm').hidden=true;renderSlots();$('details').scrollIntoView({block:'start',behavior:'smooth'})});
  $('details').hidden=selected===null;$('s2').classList.add('active');$('s3').classList.toggle('active',selected!==null);
  if(selected!==null&&s){const p=pickProvider(d,selected,s.duration,choice);$('summary').textContent=`${s.name} · ${p?.name||'Tekijä'} · ${displayDate(d)} · ${clock(selected)}–${clock(selected+s.duration)} · alk. ${euro(s.price)}`}
 }
@@ -721,7 +782,7 @@ function renderAdminCalendar(body){
  }).join(''):'<section class="adminpanel"><p class="muted">Ei aktiivisia tekijöitä. Lisää tekijä Tekijät-välilehdellä.</p></section>'}</div>
  <div id="adminMovePanel" class="adminpanel admin-move-panel" hidden></div>
  ${blockProvider?`<details class="adminpanel admin-disclosure" id="blockDetails"><summary>Lisää tauko tai poissaolo</summary><form id="blockform"><label for="blockStaff">Tekijä</label><select id="blockStaff">${staffOptions(blockProvider,false)}</select><div class="formrow"><div><label for="blockstart">Alkaa</label><input id="blockstart" type="time" required value="12:00"></div><div><label for="blockend">Päättyy</label><input id="blockend" type="time" required value="13:00"></div></div><label for="blocklabel">Merkintä</label><input id="blocklabel" required maxlength="80" value="Tauko"><p class="error" id="blockerror"></p><button class="btn small" style="margin-top:12px">Estä aika</button></form></details>`:''}
- <section class="adminpanel calendar-history"><h3>Varaushistoria</h3><details class="history-list"><summary>Perutut varaukset (${cancelled.length})</summary>${cancelled.length?cancelled.map(b=>`<p class="muted">${clock(b.start)} · ${esc(b.name)} · ${esc(bookingStaffName(b))} · ${esc(b.service)} · ${b.cancelledBy==='customer'?'Asiakas perui':'Hallinnasta peruttu'}</p>`).join(''):'<p class="muted">Ei peruutuksia.</p>'}</details>
+ <section class="adminpanel calendar-history"><div class="history-head"><h3>Varaushistoria</h3><button type="button" class="btn outline small" id="seedDemo">Lisää demoajat</button></div><details class="history-list"><summary>Perutut varaukset (${cancelled.length})</summary>${cancelled.length?cancelled.map(b=>`<p class="muted">${clock(b.start)} · ${esc(b.name)} · ${esc(bookingStaffName(b))} · ${esc(b.service)} · ${b.cancelledBy==='customer'?'Asiakas perui':'Hallinnasta peruttu'}</p>`).join(''):'<p class="muted">Ei peruutuksia.</p>'}</details>
  <details class="history-list"><summary>Siirretyt varaukset (${moved.length})</summary>${moved.length?moved.map(({b,old})=>`<p class="muted">${clock(old.start)} · ${esc(b.name)} · ${esc(old.staffName||staffName(old.staffId))} → ${esc(displayDate(b.date))} klo ${clock(b.start)} · ${esc(bookingStaffName(b))}</p>`).join(''):'<p class="muted">Ei siirrettyjä varauksia.</p>'}</details></section>
  `;
  $('adminStaff').onchange=e=>{adminStaffId=e.target.value;renderAdmin()};
@@ -731,6 +792,7 @@ function renderAdminCalendar(body){
  $('prevweek').onclick=()=>{adminDate=nextDate(adminDate,-7);renderAdmin()};
  $('nextweek').onclick=()=>{adminDate=nextDate(adminDate,7);renderAdmin()};
  $('today').onclick=()=>{adminDate=now().date;renderAdmin()};
+ $('seedDemo').onclick=()=>{reload();const added=seedDemoBookings(true);renderAdmin();const msg=document.createElement('p');msg.className='muted seed-note';msg.textContent=added?added+' kuvitteellista varausta lisätty seuraaville työpäiville.':'Esimerkkiajat on jo lisätty tai kalenterissa ei ole tilaa.';$('seedDemo').closest('.calendar-history').append(msg)};
  body.querySelectorAll('[data-admin-day]').forEach(b=>b.onclick=()=>{adminDate=b.dataset.adminDay;renderAdmin()});
  body.querySelectorAll('[data-remove]').forEach(button=>button.onclick=()=>{
   if(!confirm(button.dataset.kind==='block'?'Poistetaanko esto?':'Perutaanko testivaraus? Aika vapautuu muiden varattavaksi.'))return;
@@ -806,7 +868,7 @@ function adminView(on){$('public').hidden=on;$('admin').hidden=!on;$('mobilebook
  else if(tab==='hours'){renderHoursAdmin(body)}
 else if(tab==='services'){body.innerHTML=`<div class="adminpanel"><h3>Palvelut ja hinnat</h3><p class="muted">Muutos vaikuttaa uusiin varauksiin. Aiemmat varaukset säilyttävät hintansa ja kestonsa.</p><form id="servicesform">${db.services.map((s,i)=>`<div class="settingsrow"><div><label for="sn${i}">Palvelu</label><input id="sn${i}" required maxlength="80" value="${esc(s.name)}"></div><div><label for="sp${i}">Hinta €</label><input id="sp${i}" type="number" min="0" max="10000" step="0.01" required value="${s.price}"></div><div><label for="sd${i}">Minuuttia</label><input id="sd${i}" type="number" min="5" max="480" step="5" required value="${s.duration}"></div><div><label for="sg${i}">Ryhmä</label><select id="sg${i}"><option value="hair" ${(s.group||'hair')==='hair'?'selected':''}>Hiukset</option><option value="beard" ${s.group==='beard'?'selected':''}>Parta</option></select></div><button type="button" class="danger" data-del="${esc(s.id)}" ${db.services.length===1?'disabled':''}>Poista</button></div>`).join('')}<button class="btn small" style="margin-top:15px">Tallenna</button> <button class="btn outline small" type="button" id="addservice">Lisää palvelu</button></form><p id="saved" class="muted"></p></div>`;function readFields(){db.services.forEach((s,i)=>{s.name=$('sn'+i).value.trim()||s.name;s.price=+$('sp'+i).value;s.duration=+$('sd'+i).value;s.group=$('sg'+i).value})}$('servicesform').onsubmit=e=>{e.preventDefault();readFields();store();$('saved').textContent='Tallennettu.'};$('addservice').onclick=()=>{if(!$('servicesform').reportValidity())return;readFields();db.services.push({id:globalThis.crypto?.randomUUID?.()||String(Date.now()),name:'Uusi palvelu',duration:30,price:20,desc:'Varaa aika palveluun.'});store();renderAdmin()};body.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{if(!confirm('Poistetaanko palvelu uusista varauksista?'))return;if(!$('servicesform').reportValidity())return;readFields();db.services=db.services.filter(s=>s.id!==b.dataset.del);store();renderAdmin()})}
 }
-window.addEventListener('storage',e=>{if(e.key===KEY){reload();if(!$('admin').hidden)renderAdmin();else{renderServices();renderSlots();if(managedId)renderManaged();if(!$('alku').hidden)renderHome()}}});renderServices();renderSlots();if('IntersectionObserver'in window){let io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('shown');io.unobserve(e.target)}}),{threshold:.08});document.querySelectorAll('.reveal').forEach(e=>io.observe(e))}
+window.addEventListener('storage',e=>{if(e.key===KEY){reload();if(!$('admin').hidden)renderAdmin();else{renderServices();renderSlots();if(managedId)renderManaged();if(!$('alku').hidden)renderHome()}}});seedDemoBookings();renderServices();renderSlots();if('IntersectionObserver'in window){let io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('shown');io.unobserve(e.target)}}),{threshold:.08});document.querySelectorAll('.reveal').forEach(e=>io.observe(e))}
 
 const galleryButtons=[...document.querySelectorAll('.galleryphoto')];let galleryIndex=0,filter='all';
 function visiblePhotos(){return galleryButtons.filter(b=>filter==='all'||b.dataset.category===filter)}
@@ -842,5 +904,6 @@ window.addEventListener('pageshow',()=>syncNavigation(currentPage()));
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const page=a.getAttribute('href').slice(1);if(!pages.includes(page))return;e.preventDefault();if(a.dataset.homeFilter){document.querySelector('[data-filter="'+a.dataset.homeFilter+'"]')?.click()}navigateTo(page);});
 $('back').onclick=()=>{adminView(false);route()};$('homebrand').onclick=null;route();
 </script></body></html>
+
 
 
