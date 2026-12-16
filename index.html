@@ -951,7 +951,7 @@ async function showHeroSlide(index){
 function heroTick(now){
  heroRAF=0;
  if(!heroVisible()||heroPaused){heroLast=0;return}
- if(heroLast)heroElapsed+=Math.min(now-heroLast,100);
+ if(heroLast)heroElapsed+=Math.max(0,now-heroLast);
  heroLast=now;updateHeroProgress();
  if(heroElapsed>=heroDuration&&!heroBusy)showHeroSlide(heroIndex+1);
  heroRAF=requestAnimationFrame(heroTick);
