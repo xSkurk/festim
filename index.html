@@ -726,6 +726,18 @@ body.admin-mode{background:#f2efe7}
 }
 @media(max-width:285px){#admin .calendar-tools{grid-template-columns:repeat(2,minmax(0,1fr))}#admin .calendar-tools #blockDetails{grid-column:1/-1}#admin .calendar-add-row{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.page-enter,.admin-section-enter{animation:none!important}.btn,.admin-tab,.admin-day,.mobilebook a,.calendar-modes button,.cal-appointment,.week-appointment,.timeline-event,.slot{transition:none!important;transform:none!important}}
+/* One or several barbers can share a break or absence. */
+#blockFormFields{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);align-items:start;gap:12px}
+#blockStaffField{border:0;padding:0;margin:0;min-width:0}
+#blockStaffField legend{padding:0;margin:0 0 6px;font-size:13px;font-weight:650;color:#4d483e}
+#blockStaffField .block-staff-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,108px),1fr));gap:7px;min-width:0}
+#admin #blockStaffField label{display:flex;align-items:center;gap:8px;min-width:0;margin:0;padding:9px 10px;min-height:44px;background:#f9f6ee;border:1px solid #dcd7ca;border-radius:9px;cursor:pointer;line-height:1.25}
+#admin #blockStaffField label:has(input:checked){border-color:#b49a54;background:#f4ead0}
+#admin #blockStaffField label.block-staff-all{margin-bottom:7px;background:#f2efe7}
+#admin #blockStaffField label span{min-width:0;overflow-wrap:anywhere}
+#admin #blockStaffField input[type=checkbox]{flex:none;width:20px;height:20px;margin:0;accent-color:#171715}
+@media(max-width:630px){#blockFormFields{grid-template-columns:minmax(0,1fr);gap:10px}#admin #blockStaffField .block-staff-options{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:285px){#admin #blockStaffField .block-staff-options{grid-template-columns:minmax(0,1fr)}}
 </style><script type="application/ld+json">{"@context":"https://schema.org","@type":"HairSalon","name":"Parturi Festim","address":{"@type":"PostalAddress","streetAddress":"Helsingintie 13","postalCode":"24100","addressLocality":"Salo","addressCountry":"FI"},"telephone":"+358442358123","url":"https://xskurk.github.io/festim/","image":"https://xskurk.github.io/festim/assets/photo-01.webp"}</script></head><body><div class="demo">ESIKATSELU · Ajanvaraukset ovat testivarauksia, eivät oikeita asiakasvarauksia.</div><header class="nav"><div class="wrap navin"><a class="brand" href="#alku" id="homebrand"><img alt="" src="assets/photo-01.webp"/><span>FESTIM<small>PARTURI · SALO</small></span></a><nav aria-label="Päävalikko" class="links"><a href="#alku">Etusivu</a><a href="#palvelut">Palvelut</a><a href="#galleria">Galleria</a><a href="#meista">Festim</a><a href="#varaus">Ajanvaraus</a><a href="#yhteys">Yhteystiedot</a></nav><a class="btn" href="#varaus" id="navbook">Varaa aika <span aria-hidden="true"><svg class="ui-icon icon-diagonal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19 19 5M8 5h11v11"/></svg></span></a></div></header>
 <main id="public"><div id="alku"><section class="hero"><div class="hero-grid wrap"><div class="hero-copy"><div class="eyebrow">PARTURI / HELSINGINTIE 13 / SALO</div><h1><span>Parturi</span><span class="hero-accent">Festim<span class="dot">.</span></span></h1><p>Terävä leikkaus. Huoliteltu parta. Oma tyyli. Tervetuloa Helsingintielle, ajanvarauksella tai ilman.</p><div class="actions"><a class="btn" href="#varaus">Varaa oma aikasi <span><svg class="ui-icon icon-diagonal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19 19 5M8 5h11v11"/></svg></span></a><a class="textlink" href="#palvelut">Tutustu palveluihin <span><svg class="ui-icon icon-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v15m-6-6 6 6 6-6"/></svg></span></a></div><div class="hero-note"><span class="line"></span> PARTURI FESTIM <span>·</span> SALO</div></div><div class="hero-visual hero-carousel" id="heroCarousel" role="region" aria-label="Festimin vaihtuvat työnäytteet">
  <button type="button" class="hero-photo-stage" id="heroPhotoStage" aria-label="Pysäytä kuvien vaihto" aria-pressed="false">
@@ -1140,15 +1152,16 @@ function openCalendarBooking(id){
 }
 function openCalendarBlock(id){
  const b=db.blocks.find(x=>x.id===id),panel=$('adminMovePanel');if(!b||!panel)return;
- const related=b.groupId?db.blocks.filter(x=>x.groupId===b.groupId):[];
- panel.hidden=false;panel.innerHTML='<div class="calendar-detail-head"><h3>'+esc(b.label||blockTypeLabel(b))+'</h3><button class="btn outline small" type="button" id="detailClose">Sulje</button></div><p class="muted">'+esc(staffName(b.staffId))+' · '+esc(displayDate(b.date))+' · '+(b.wholeDay?'Koko työpäivä':clock(b.start)+'–'+clock(b.end))+'</p><div class="action-row"><button type="button" class="danger" id="removeSingleBlock">Poista esto tältä päivältä</button>'+(related.length>1?'<button class="danger" type="button" id="removeBlockGroup">Poista koko jakso ('+related.length+' pv)</button>':'')+'</div><p class="error" id="blockDetailError" role="alert"></p>';
+ const related=b.groupId?db.blocks.filter(x=>x.groupId===b.groupId):[b],days=new Set(related.map(x=>x.date)).size,people=[...new Set(related.map(x=>x.staffId))],shared=people.length>1;
+ const groupText=days>1?'Poista koko jakso ('+days+' pv'+(shared?' · '+people.length+' tekijää':'')+')':'Poista yhteinen esto ('+people.length+' tekijää)';
+ panel.hidden=false;panel.innerHTML='<div class="calendar-detail-head"><h3>'+esc(b.label||blockTypeLabel(b))+'</h3><button class="btn outline small" type="button" id="detailClose">Sulje</button></div><p class="muted">'+esc(staffName(b.staffId))+' · '+esc(displayDate(b.date))+' · '+(b.wholeDay?'Koko työpäivä':clock(b.start)+'–'+clock(b.end))+'</p>'+(shared?'<p class="muted">Yhteinen esto: '+esc(people.map(staffName).join(', '))+(days>1?' · '+days+' päivää':'')+'</p>':'')+'<div class="action-row"><button type="button" class="danger" id="removeSingleBlock">'+(related.length>1?'Poista vain tämä merkintä':'Poista esto tältä päivältä')+'</button>'+(related.length>1?'<button class="danger" type="button" id="removeBlockGroup">'+esc(groupText)+'</button>':'')+'</div><p class="error" id="blockDetailError" role="alert"></p>';
  $('detailClose').onclick=()=>{panel.hidden=true;panel.innerHTML=''};
  function remove(group){
-  if(!confirm(group?'Poistetaanko koko poissaolojakso?':'Poistetaanko tämä esto?'))return;
+  if(!confirm(group?'Poistetaanko kaikki tähän yhteiseen estoon tai jaksoon kuuluvat merkinnät?':'Poistetaanko tämä esto?'))return;
   reload();const current=db.blocks.find(x=>x.id===id);if(!current)return;
   const next=db.blocks.filter(x=>group&&current.groupId?x.groupId!==current.groupId:x.id!==id);
   if(!commitDB({...db,blocks:next})){$('blockDetailError').textContent=saveErrorText;return}
-  renderAdmin();showAdminNotice(group?'Poissaolojakso poistettu.':'Esto poistettu.');
+  renderAdmin();showAdminNotice(group?'Kaikki eston merkinnät poistettu.':'Esto poistettu.');
  }
  $('removeSingleBlock').onclick=()=>remove(false);if($('removeBlockGroup'))$('removeBlockGroup').onclick=()=>remove(true);
  panel.scrollIntoView({block:'start',behavior:'smooth'});
@@ -1202,7 +1215,7 @@ function renderAdminCalendar(body){
  '<div class="calendar-add-row"><button type="button" class="btn small" id="addManualBooking" '+(!activeStaff().length||!db.services.length?'disabled':'')+'>＋ Lisää varaus</button><div class="calendar-modes" role="group" aria-label="Kalenterin näkymä">'+[['day','Päivä'],['week','Viikko'],['list','Lista']].map(([value,label])=>'<button type="button" data-calendar-mode="'+value+'" aria-pressed="'+(calendarMode===value)+'" class="'+(calendarMode===value?'selected':'')+'">'+label+'</button>').join('')+'</div></div>'+
  '<p id="manualBookingNotice" role="status" hidden></p><section class="adminpanel" id="manualBookingPanel" hidden></section><div id="adminMovePanel" class="adminpanel admin-move-panel" hidden></div>'+
  (calendarMode==='day'?dayTimeline():calendarMode==='week'?weekCards():'<div class="calendar-lanes'+(columns.length<=1?' single-lane':'')+'">'+columns.map(p=>'<section class="adminpanel calendar-lane"><div class="lane-head"><div class="lane-title"><span class="lane-avatar">'+esc(p.name[0]||'?')+'</span><div><h3>'+esc(p.name)+'</h3><span class="muted">'+esc(shiftSummary(p,adminDate))+'</span></div></div></div><div class="lane-items">'+(all.some(b=>b.staffId===p.id)?all.filter(b=>b.staffId===p.id).map(appointmentCard).join(''):'<p class="lane-empty">Ei varauksia tai estoja</p>')+'</div></section>').join('')+'</div>')+
- (blockProvider?'<details class="adminpanel admin-disclosure" id="blockDetails"><summary aria-label="Lisää tauko tai poissaolo">Tauko / poissaolo</summary><form id="blockform"><div id="blockFormFields"><div><label for="blockStaff">Tekijä</label><select id="blockStaff">'+staffOptions(blockProvider,false)+'</select></div><div><label for="blockKind">Eston tyyppi</label><select id="blockKind"><option value="break">Tauko</option><option value="absence">Poissaolo</option></select></div></div><label id="blockWholeRow" hidden><input type="checkbox" id="blockWhole"> Koko työpäivä / useita päiviä</label><div class="formrow" id="blockDates" hidden><div><label for="blockFromDate">Alkaa</label><input id="blockFromDate" type="date" value="'+adminDate+'"></div><div><label for="blockToDate">Päättyy (sis. päivän)</label><input id="blockToDate" type="date" value="'+adminDate+'"></div></div><div class="formrow" id="blockTimes"><div><label for="blockstart">Alkaa</label><input id="blockstart" type="time" required value="12:00"></div><div><label for="blockend">Päättyy</label><input id="blockend" type="time" required value="13:00"></div></div><label for="blocklabel">Lisätieto (valinnainen)</label><input id="blocklabel" maxlength="80" placeholder="Esim. lounas"><p class="error" id="blockerror" role="alert"></p><button class="btn small" style="margin-top:12px">Estä aika</button></form></details>':'')+
+ (blockProvider?'<details class="adminpanel admin-disclosure" id="blockDetails"><summary aria-label="Lisää tauko tai poissaolo">Tauko / poissaolo</summary><form id="blockform"><div id="blockFormFields"><fieldset id="blockStaffField"><legend>Tekijät</legend>'+(activeStaff().length>1?'<label class="block-staff-all"><input id="blockAllStaff" type="checkbox"> Kaikki tekijät</label>':'')+'<div class="block-staff-options">'+activeStaff().map(p=>'<label class="block-staff-option"><input type="checkbox" name="blockStaff" value="'+esc(p.id)+'" '+(p.id===blockProvider?'checked':'')+'><span>'+esc(p.name)+'</span></label>').join('')+'</div></fieldset><div><label for="blockKind">Eston tyyppi</label><select id="blockKind"><option value="break">Tauko</option><option value="absence">Poissaolo</option></select></div></div><label id="blockWholeRow" hidden><input type="checkbox" id="blockWhole"> Koko työpäivä / useita päiviä</label><div class="formrow" id="blockDates" hidden><div><label for="blockFromDate">Alkaa</label><input id="blockFromDate" type="date" value="'+adminDate+'"></div><div><label for="blockToDate">Päättyy (sis. päivän)</label><input id="blockToDate" type="date" value="'+adminDate+'"></div></div><div class="formrow" id="blockTimes"><div><label for="blockstart">Alkaa</label><input id="blockstart" type="time" required value="12:00"></div><div><label for="blockend">Päättyy</label><input id="blockend" type="time" required value="13:00"></div></div><label for="blocklabel">Lisätieto (valinnainen)</label><input id="blocklabel" maxlength="80" placeholder="Esim. lounas"><p class="error" id="blockerror" role="alert"></p><button id="blockSave" class="btn small" style="margin-top:12px">Estä aika</button></form></details>':'')+
  '<section class="adminpanel calendar-history"><div class="history-head"><h3>Varaushistoria</h3><button type="button" class="btn outline small" id="seedDemo">Lisää demoajat</button></div><details class="history-list"><summary>Perutut varaukset ('+cancelled.length+')</summary>'+(cancelled.length?cancelled.map(b=>'<p class="muted">'+clock(b.start)+' · '+esc(b.name)+' · '+esc(bookingStaffName(b))+' · '+esc(b.service)+'</p>').join(''):'<p class="muted">Ei peruutuksia.</p>')+'</details><details class="history-list"><summary>Siirretyt varaukset ('+moved.length+')</summary>'+(moved.length?moved.map(({b,old})=>'<p class="muted">'+clock(old.start)+' · '+esc(b.name)+' · '+esc(old.staffName||staffName(old.staffId))+' → '+esc(displayDate(b.date))+' klo '+clock(b.start)+'</p>').join(''):'<p class="muted">Ei siirrettyjä varauksia.</p>')+'</details></section>';
  if($('blockDetails'))$('calendarTools').append($('blockDetails'));
  function renderReport(){
@@ -1233,6 +1246,16 @@ function renderAdminCalendar(body){
  body.querySelectorAll('[data-open-booking]').forEach(b=>b.onclick=()=>openCalendarBooking(b.dataset.openBooking));
  body.querySelectorAll('[data-open-block]').forEach(b=>b.onclick=()=>openCalendarBlock(b.dataset.openBlock));
  if($('blockform')){
+  const staffChecks=[...$('blockStaffField').querySelectorAll('input[name="blockStaff"]')],allCheck=$('blockAllStaff');
+  function selectedStaff(){return staffChecks.filter(x=>x.checked).map(x=>x.value)}
+  function updateBlockSelection(){
+   const count=selectedStaff().length;
+   if(allCheck){allCheck.checked=count===staffChecks.length;allCheck.indeterminate=count>0&&count<staffChecks.length}
+   $('blockSave').textContent=count>1?'Estä aika ('+count+' tekijää)':'Estä aika';
+   $('blockerror').textContent='';
+  }
+  staffChecks.forEach(x=>x.onchange=updateBlockSelection);
+  if(allCheck)allCheck.onchange=()=>{staffChecks.forEach(x=>x.checked=allCheck.checked);updateBlockSelection()};
   function updateBlockType(reset=false){
    const absence=$('blockKind').value==='absence';$('blockWholeRow').hidden=!absence;
    if(reset)$('blockWhole').checked=absence;if(!absence)$('blockWhole').checked=false;
@@ -1240,16 +1263,23 @@ function renderAdminCalendar(body){
    $('blockstart').disabled=$('blockend').disabled=whole;$('blockFromDate').disabled=$('blockToDate').disabled=!whole;
    $('blocklabel').placeholder=absence?'Valinnainen merkintä':'Esim. lounas';$('blockerror').textContent='';
   }
-  $('blockKind').onchange=()=>updateBlockType(true);$('blockWhole').onchange=()=>updateBlockType(false);updateBlockType();
+  $('blockKind').onchange=()=>updateBlockType(true);$('blockWhole').onchange=()=>updateBlockType(false);updateBlockType();updateBlockSelection();
   $('blockform').onsubmit=e=>{
-   e.preventDefault();reload();const staffId=$('blockStaff').value,kind=$('blockKind').value,p=staff(staffId),whole=kind==='absence'&&$('blockWhole').checked,from=whole?$('blockFromDate').value:adminDate,to=whole?$('blockToDate').value:adminDate,start=whole?0:mins($('blockstart').value),end=whole?1440:mins($('blockend').value);
-   if(!p?.active||!from||!to||from>to||to>nextDate(from,365)||!Number.isFinite(start)||!Number.isFinite(end)||start>=end){$('blockerror').textContent='Valitse kelvollinen ajanjakso (enintään 366 päivää).';return}
-   const conflicts=db.bookings.filter(b=>b.status==='active'&&b.staffId===staffId&&b.date>=from&&b.date<=to&&start<b.end&&end>b.start);
-   if(conflicts.length){$('blockerror').textContent='Ajanjaksolla on '+conflicts.length+' varausta. Siirrä tai peru ne ennen eston lisäämistä.';return}
-   if(db.blocks.some(b=>b.staffId===staffId&&b.date>=from&&b.date<=to&&start<b.end&&end>b.start)){$('blockerror').textContent='Aikavälillä on jo tauko tai poissaolo.';return}
-   const groupId=from!==to?uid():null,added=[];for(let date=from;date<=to;date=nextDate(date,1))added.push({id:uid(),staffId,date,start,end,blockKind:kind,wholeDay:whole,groupId,label:$('blocklabel').value.trim()||(kind==='absence'?'Poissaolo':'Tauko')});
+   e.preventDefault();reload();
+   const staffIds=selectedStaff(),kind=$('blockKind').value,whole=kind==='absence'&&$('blockWhole').checked,from=whole?$('blockFromDate').value:adminDate,to=whole?$('blockToDate').value:adminDate,start=whole?0:mins($('blockstart').value),end=whole?1440:mins($('blockend').value);
+   if(!staffIds.length){$('blockerror').textContent='Valitse vähintään yksi tekijä.';return}
+   if(staffIds.some(id=>!staff(id)?.active)){$('blockerror').textContent='Jokin valituista tekijöistä ei ole enää käytössä. Avaa kalenteri uudelleen.';return}
+   if(!from||!to||from>to||to>nextDate(from,365)||!Number.isFinite(start)||!Number.isFinite(end)||start<0||end>1440||start>=end){$('blockerror').textContent='Valitse kelvollinen ajanjakso (enintään 366 päivää).';return}
+   const overlaps=b=>staffIds.includes(b.staffId)&&b.date>=from&&b.date<=to&&start<b.end&&end>b.start;
+   const conflicts=db.bookings.filter(b=>b.status==='active'&&overlaps(b));
+   if(conflicts.length){$('blockerror').textContent='Aikavälillä on '+conflicts.length+' varausta ('+[...new Set(conflicts.map(b=>staffName(b.staffId)))].join(', ')+'). Siirrä tai peru ne ensin. Yhtään estoa ei lisätty.';return}
+   const existing=db.blocks.filter(overlaps);
+   if(existing.length){$('blockerror').textContent='Aikavälillä on jo tauko tai poissaolo ('+[...new Set(existing.map(b=>staffName(b.staffId)))].join(', ')+'). Yhtään estoa ei lisätty.';return}
+   const groupId=from!==to||staffIds.length>1?uid():null,added=[],label=$('blocklabel').value.trim()||(kind==='absence'?'Poissaolo':'Tauko');
+   let dayCount=0;for(let date=from;date<=to;date=nextDate(date,1)){dayCount++;for(const staffId of staffIds)added.push({id:uid(),staffId,date,start,end,blockKind:kind,wholeDay:whole,groupId,label})}
    if(!commitDB({...db,blocks:[...db.blocks,...added]})){$('blockerror').textContent=saveErrorText;return}
-   adminDate=from;renderAdmin();showAdminNotice(added.length>1?'Poissaolo lisätty '+added.length+' päivälle.':'Esto lisätty.');
+   adminDate=from;if(staffIds.length>1)adminStaffId='any';else if(adminStaffId!=='any'&&!staffIds.includes(adminStaffId))adminStaffId=staffIds[0];
+   renderAdmin();showAdminNotice((kind==='absence'?'Poissaolo':'Tauko')+' lisätty: '+staffIds.map(staffName).join(', ')+(dayCount>1?' · '+dayCount+' päivää':'')+'.');
   };
  }
 }
