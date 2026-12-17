@@ -683,7 +683,7 @@ body.admin-mode{background:#f2efe7}
 .cal-meta .phone-source{background:transparent;color:#716b5e;border:1px solid #ded9cb}
 .cal-chevron{width:8px;height:8px;display:block;border-top:1.6px solid #8b7960;border-right:1.6px solid #8b7960;transform:rotate(45deg);justify-self:center}
 .week-attendance{font-weight:750;border-top:1px solid #00000014;padding-top:3px}
-.day-arrow{display:none}
+#admin .calendar-day-actions .day-arrow{display:none!important}
 @media(hover:hover){.cal-appointment:hover{background:#f8f4e9;border-color:var(--status-line,#a89b81);box-shadow:0 2px 6px #1717150d}.cal-appointment:hover .cal-chevron{color:var(--status-ink,#8b7960);transform:translateX(2px) rotate(45deg)}}
 @media(max-width:630px){
  #admin .admin-content{padding-top:12px}
@@ -706,8 +706,8 @@ body.admin-mode{background:#f2efe7}
  #admin .calendar-day-head h2{font-size:18px;overflow-wrap:anywhere;line-height:1.2}
  #admin .calendar-day-actions{display:flex;flex-wrap:nowrap;gap:5px}
  #admin .calendar-day-actions .btn{width:44px;min-width:44px;min-height:44px;padding:0;display:grid;place-items:center}
- .day-word{display:none}
- .day-arrow{display:inline;font-size:25px;line-height:1}
+ #admin .calendar-day-actions .day-word{display:none!important}
+ #admin .calendar-day-actions .day-arrow{display:inline!important;font-size:25px;line-height:1}
  #admin .calendar-add-row{margin-bottom:8px}
  .lane-head{padding:9px 11px;gap:6px}
  .lane-avatar{width:32px;height:32px;font-size:15px}
@@ -719,10 +719,12 @@ body.admin-mode{background:#f2efe7}
  .cal-time strong{font-size:16px}
 }
 @media(max-width:350px){
- #admin .calendar-tools{grid-template-columns:repeat(2,minmax(0,1fr))}
- #admin .calendar-tools #blockDetails{grid-column:1/-1}
+ #admin .calendar-add-row{grid-template-columns:minmax(0,.95fr) minmax(0,1.35fr)}
+ #admin .calendar-tools .adminpanel{padding:7px 6px}
+ #admin .calendar-tools summary{font-size:11px;padding-right:13px}
  #admin .calendar-day-head h2{font-size:16px}
 }
+@media(max-width:285px){#admin .calendar-tools{grid-template-columns:repeat(2,minmax(0,1fr))}#admin .calendar-tools #blockDetails{grid-column:1/-1}#admin .calendar-add-row{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.page-enter,.admin-section-enter{animation:none!important}.btn,.admin-tab,.admin-day,.mobilebook a,.calendar-modes button,.cal-appointment,.week-appointment,.timeline-event,.slot{transition:none!important;transform:none!important}}
 </style><script type="application/ld+json">{"@context":"https://schema.org","@type":"HairSalon","name":"Parturi Festim","address":{"@type":"PostalAddress","streetAddress":"Helsingintie 13","postalCode":"24100","addressLocality":"Salo","addressCountry":"FI"},"telephone":"+358442358123","url":"https://xskurk.github.io/festim/","image":"https://xskurk.github.io/festim/assets/photo-01.webp"}</script></head><body><div class="demo">ESIKATSELU · Ajanvaraukset ovat testivarauksia, eivät oikeita asiakasvarauksia.</div><header class="nav"><div class="wrap navin"><a class="brand" href="#alku" id="homebrand"><img alt="" src="assets/photo-01.webp"/><span>FESTIM<small>PARTURI · SALO</small></span></a><nav aria-label="Päävalikko" class="links"><a href="#alku">Etusivu</a><a href="#palvelut">Palvelut</a><a href="#galleria">Galleria</a><a href="#meista">Festim</a><a href="#varaus">Ajanvaraus</a><a href="#yhteys">Yhteystiedot</a></nav><a class="btn" href="#varaus" id="navbook">Varaa aika <span aria-hidden="true"><svg class="ui-icon icon-diagonal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19 19 5M8 5h11v11"/></svg></span></a></div></header>
 <main id="public"><div id="alku"><section class="hero"><div class="hero-grid wrap"><div class="hero-copy"><div class="eyebrow">PARTURI / HELSINGINTIE 13 / SALO</div><h1><span>Parturi</span><span class="hero-accent">Festim<span class="dot">.</span></span></h1><p>Terävä leikkaus. Huoliteltu parta. Oma tyyli. Tervetuloa Helsingintielle, ajanvarauksella tai ilman.</p><div class="actions"><a class="btn" href="#varaus">Varaa oma aikasi <span><svg class="ui-icon icon-diagonal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19 19 5M8 5h11v11"/></svg></span></a><a class="textlink" href="#palvelut">Tutustu palveluihin <span><svg class="ui-icon icon-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v15m-6-6 6 6 6-6"/></svg></span></a></div><div class="hero-note"><span class="line"></span> PARTURI FESTIM <span>·</span> SALO</div></div><div class="hero-visual hero-carousel" id="heroCarousel" role="region" aria-label="Festimin vaihtuvat työnäytteet">
