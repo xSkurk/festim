@@ -657,6 +657,73 @@ body.admin-mode{background:#f2efe7}
 @media(min-width:631px){#admin .hoursrow .hours-time small{display:none}#admin .hoursrow .hours-time{min-width:0}}
 @media(max-width:480px){#admin .manual-fields{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:350px){#admin .calendar-add-row{grid-template-columns:minmax(0,1fr)}}
+/* Final visual polish: the list is a set of full-width native buttons. */
+#public h1,#public h2{font-family:"Avenir Next","Segoe UI",system-ui,sans-serif;font-weight:780;letter-spacing:-.055em}
+#public h1 em,#public h2 em{font-family:Baskerville,Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:-.055em}
+#adminTitle{font-family:"Avenir Next","Segoe UI",system-ui,sans-serif;letter-spacing:-.035em}
+.page-enter,.admin-section-enter{animation:festimPageIn .24s cubic-bezier(.22,.62,.32,1) both}
+@keyframes festimPageIn{from{opacity:.76;transform:translateY(4px)}to{opacity:1;transform:none}}
+.btn,.mobilebook a,.admin-tab,.admin-day,.calendar-modes button,.cal-appointment,.week-appointment,.timeline-event,.slot,.daypick button,.galleryfilters button{transition:background-color .16s ease,color .16s ease,border-color .16s ease,box-shadow .16s ease,transform .15s ease}
+.btn:active:not(:disabled),.admin-tab:active,.admin-day:active,.calendar-modes button:active,.cal-appointment:active,.week-appointment:active,.slot:active:not(:disabled){transform:scale(.985)}
+#admin .btn:active:not(:disabled){transform:scale(.985)}
+@media(hover:none){.btn:hover{transform:none}}
+.attendance-waiting{--status-ink:#785c23;--status-line:#b99a50;--status-bg:#f3e8cc}
+.attendance-arrived{--status-ink:#405635;--status-line:#86a477;--status-bg:#e4edda}
+.attendance-completed{--status-ink:#345653;--status-line:#86a7a4;--status-bg:#e2eceb}
+.attendance-noshow{--status-ink:#79443c;--status-line:#c18c82;--status-bg:#f3e1dd}
+.timeline-event[class*="attendance-"],.week-appointment[class*="attendance-"]{background:var(--status-bg,#eee2c6);border-color:var(--status-line,#b99a50);color:var(--status-ink,#29241c)}
+.cal-appointment{width:100%;text-align:left;align-items:center;grid-template-columns:58px minmax(0,1fr) 12px;gap:12px;padding:12px;color:var(--ink);border-left-color:var(--status-line,#938e83)}
+.cal-appointment:focus-visible{outline-offset:-3px}
+.cal-appointment .cal-time{align-self:start;padding-top:1px}
+.cal-appointment .cal-time strong{overflow-wrap:anywhere}
+.cal-meta{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin-top:5px}
+.cal-meta .cal-source{margin:0;max-width:100%;white-space:normal}
+.cal-meta .cal-source[class*="attendance-"]{background:var(--status-bg);color:var(--status-ink);border:1px solid var(--status-line);display:inline-flex;align-items:center;gap:5px}
+.cal-meta .cal-source[class*="attendance-"]::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;flex:none}
+.cal-meta .phone-source{background:transparent;color:#716b5e;border:1px solid #ded9cb}
+.cal-chevron{width:8px;height:8px;display:block;border-top:1.6px solid #8b7960;border-right:1.6px solid #8b7960;transform:rotate(45deg);justify-self:center}
+.week-attendance{font-weight:750;border-top:1px solid #00000014;padding-top:3px}
+.day-arrow{display:none}
+@media(hover:hover){.cal-appointment:hover{background:#f8f4e9;border-color:var(--status-line,#a89b81);box-shadow:0 2px 6px #1717150d}.cal-appointment:hover .cal-chevron{color:var(--status-ink,#8b7960);transform:translateX(2px) rotate(45deg)}}
+@media(max-width:630px){
+ #admin .admin-content{padding-top:12px}
+ #admin .admin-heading{margin-bottom:10px;gap:3px 8px}
+ #admin .calendar-selector{padding:10px 11px;margin-bottom:8px}
+ #admin .calendar-controls{gap:7px}
+ #admin .calendar-controls label{margin-bottom:4px}
+ #admin .week-toolbar{margin:9px 0 7px;gap:5px}
+ #admin .admin-week{gap:4px}
+ #admin .admin-day{min-height:57px;gap:3px;padding:5px 1px}
+ #admin .admin-day strong{font-size:19px}
+ #admin .calendar-tools{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin-bottom:8px}
+ #admin .calendar-tools #blockDetails{grid-column:auto}
+ #admin .calendar-tools #blockDetails[open]{grid-column:1/-1}
+ #admin .calendar-tools .adminpanel{padding:7px 8px}
+ #admin .calendar-tools .adminpanel[open]{grid-column:1/-1}
+ #admin .calendar-tools summary{min-height:30px;font-size:12px;padding-right:15px;line-height:1.2}
+ #admin .calendar-tools summary::after{right:0;font-size:18px;top:50%;transform:translateY(-50%)}
+ #admin .calendar-day-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;margin:0 0 7px}
+ #admin .calendar-day-head h2{font-size:18px;overflow-wrap:anywhere;line-height:1.2}
+ #admin .calendar-day-actions{display:flex;flex-wrap:nowrap;gap:5px}
+ #admin .calendar-day-actions .btn{width:44px;min-width:44px;min-height:44px;padding:0;display:grid;place-items:center}
+ .day-word{display:none}
+ .day-arrow{display:inline;font-size:25px;line-height:1}
+ #admin .calendar-add-row{margin-bottom:8px}
+ .lane-head{padding:9px 11px;gap:6px}
+ .lane-avatar{width:32px;height:32px;font-size:15px}
+ .lane-items{gap:6px;padding:8px;min-height:0}
+ .lane-empty{min-height:54px;padding:7px}
+ #admin .cal-appointment{grid-template-columns:50px minmax(0,1fr) 10px;gap:8px;padding:9px;min-height:68px}
+ .cal-appointment-content>strong{font-size:14px}
+ .cal-service{font-size:12px;margin-top:2px}
+ .cal-time strong{font-size:16px}
+}
+@media(max-width:350px){
+ #admin .calendar-tools{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #admin .calendar-tools #blockDetails{grid-column:1/-1}
+ #admin .calendar-day-head h2{font-size:16px}
+}
+@media(prefers-reduced-motion:reduce){.page-enter,.admin-section-enter{animation:none!important}.btn,.admin-tab,.admin-day,.mobilebook a,.calendar-modes button,.cal-appointment,.week-appointment,.timeline-event,.slot{transition:none!important;transform:none!important}}
 </style><script type="application/ld+json">{"@context":"https://schema.org","@type":"HairSalon","name":"Parturi Festim","address":{"@type":"PostalAddress","streetAddress":"Helsingintie 13","postalCode":"24100","addressLocality":"Salo","addressCountry":"FI"},"telephone":"+358442358123","url":"https://xskurk.github.io/festim/","image":"https://xskurk.github.io/festim/assets/photo-01.webp"}</script></head><body><div class="demo">ESIKATSELU · Ajanvaraukset ovat testivarauksia, eivät oikeita asiakasvarauksia.</div><header class="nav"><div class="wrap navin"><a class="brand" href="#alku" id="homebrand"><img alt="" src="assets/photo-01.webp"/><span>FESTIM<small>PARTURI · SALO</small></span></a><nav aria-label="Päävalikko" class="links"><a href="#alku">Etusivu</a><a href="#palvelut">Palvelut</a><a href="#galleria">Galleria</a><a href="#meista">Festim</a><a href="#varaus">Ajanvaraus</a><a href="#yhteys">Yhteystiedot</a></nav><a class="btn" href="#varaus" id="navbook">Varaa aika <span aria-hidden="true"><svg class="ui-icon icon-diagonal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19 19 5M8 5h11v11"/></svg></span></a></div></header>
 <main id="public"><div id="alku"><section class="hero"><div class="hero-grid wrap"><div class="hero-copy"><div class="eyebrow">PARTURI / HELSINGINTIE 13 / SALO</div><h1><span>Parturi</span><span class="hero-accent">Festim<span class="dot">.</span></span></h1><p>Terävä leikkaus. Huoliteltu parta. Oma tyyli. Tervetuloa Helsingintielle, ajanvarauksella tai ilman.</p><div class="actions"><a class="btn" href="#varaus">Varaa oma aikasi <span><svg class="ui-icon icon-diagonal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19 19 5M8 5h11v11"/></svg></span></a><a class="textlink" href="#palvelut">Tutustu palveluihin <span><svg class="ui-icon icon-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v15m-6-6 6 6 6-6"/></svg></span></a></div><div class="hero-note"><span class="line"></span> PARTURI FESTIM <span>·</span> SALO</div></div><div class="hero-visual hero-carousel" id="heroCarousel" role="region" aria-label="Festimin vaihtuvat työnäytteet">
  <button type="button" class="hero-photo-stage" id="heroPhotoStage" aria-label="Pysäytä kuvien vaihto" aria-pressed="false">
@@ -1096,8 +1163,8 @@ function renderAdminCalendar(body){
  const week=Array.from({length:7},(_,i)=>{const date=nextDate(weekStart,i),count=db.bookings.filter(b=>b.date===date&&b.status==='active'&&(adminStaffId==='any'||b.staffId===adminStaffId)).length;return {date,count}});
  const columns=adminStaffId==='any'?db.staff.filter(p=>p.active||all.some(b=>b.staffId===p.id)):[staff(adminStaffId)].filter(Boolean);
  function appointmentCard(b){
-  const block=b.type==='block',status=b.attendance||'waiting';
-  return '<article class="cal-appointment '+(block?'cal-block':'')+'"><div class="cal-time"><strong>'+(block&&b.wholeDay?'Koko päivä':clock(b.start))+'</strong><span>'+(block&&b.wholeDay?'':clock(b.end))+'</span></div><div class="cal-appointment-content"><strong>'+esc(block?b.label:b.name)+'</strong><span class="cal-service">'+esc(block?blockTypeLabel(b):b.service)+'</span>'+(block?'':'<span class="cal-source attendance-'+esc(status)+'">'+esc(attendanceLabel(b))+'</span>'+(b.source==='phone'?'<span class="cal-source">Puhelinvaraus</span>':''))+'<div class="action-row appointment-actions"><button type="button" class="btn outline small" '+(block?'data-open-block':'data-open-booking')+'="'+esc(b.id)+'">'+(block?'Eston tiedot':'Avaa varaus')+'</button></div></div></article>';
+  const block=b.type==='block',status=b.attendance||'waiting',title=block?b.label:b.name;
+  return '<button type="button" class="cal-appointment '+(block?'cal-block':'attendance-'+esc(status))+'" '+(block?'data-open-block':'data-open-booking')+'="'+esc(b.id)+'" aria-label="'+esc((block?'Avaa esto: ':'Avaa varaus: ')+title+' · '+(b.wholeDay?'Koko päivä':clock(b.start)+'–'+clock(b.end))+(block?' · '+blockTypeLabel(b):' · '+b.service+' · '+attendanceLabel(b)+(b.source==='phone'?' · Puhelinvaraus':'')))+'"><span class="cal-time"><strong>'+(block&&b.wholeDay?'Koko päivä':clock(b.start))+'</strong><span>'+(block&&b.wholeDay?'':clock(b.end))+'</span></span><span class="cal-appointment-content"><strong>'+esc(title)+'</strong><span class="cal-service">'+esc(block?blockTypeLabel(b):b.service)+'</span>'+(block?'':'<span class="cal-meta"><span class="cal-source attendance-'+esc(status)+'">'+esc(attendanceLabel(b))+'</span>'+(b.source==='phone'?'<span class="cal-source phone-source">Puhelinvaraus</span>':'')+'</span>')+'</span><span class="cal-chevron" aria-hidden="true"></span></button>';
  }
  function dayTimeline(){
   if(!columns.length)return '<p class="adminpanel muted">Ei aktiivisia tekijöitä.</p>';
@@ -1115,7 +1182,7 @@ function renderAdminCalendar(body){
    }).join('')+'</div>'+items.map(b=>{
     const start=b.wholeDay?from:Math.max(from,b.start),end=b.wholeDay?to:Math.min(to,b.end);if(end<=start)return '';
     const minutes=end-start,block=b.type==='block',title=block?b.label:b.name;
-    return '<button type="button" class="timeline-event '+(block?'timeline-block':'attendance-'+esc(b.attendance||'waiting'))+(minutes<=15?' compact':'')+'" style="top:'+((start-from)*step)+'px;height:'+(minutes*step)+'px" '+(block?'data-open-block':'data-open-booking')+'="'+esc(b.id)+'" title="'+esc(title+' · '+(b.wholeDay?'Koko päivä':clock(b.start)+'–'+clock(b.end)))+'"><span class="timeline-event-time">'+(b.wholeDay?'Koko päivä':clock(b.start)+'–'+clock(b.end))+'</span><strong>'+esc(title)+'</strong>'+(minutes>=30?'<small>'+esc(block?blockTypeLabel(b):b.service)+'</small>':'')+'</button>';
+    return '<button type="button" class="timeline-event '+(block?'timeline-block':'attendance-'+esc(b.attendance||'waiting'))+(minutes<=15?' compact':'')+'" style="top:'+((start-from)*step)+'px;height:'+(minutes*step)+'px" '+(block?'data-open-block':'data-open-booking')+'="'+esc(b.id)+'" title="'+esc(title+' · '+(b.wholeDay?'Koko päivä':clock(b.start)+'–'+clock(b.end))+(block?'':' · '+attendanceLabel(b)))+'"><span class="timeline-event-time">'+(b.wholeDay?'Koko päivä':clock(b.start)+'–'+clock(b.end))+'</span><strong>'+esc(title)+'</strong>'+(minutes>=30?'<small>'+esc(block?blockTypeLabel(b):b.service)+'</small>':'')+'</button>';
    }).join('')+'</div>';
   }).join('')+'</div></div>';
   return html;
@@ -1123,17 +1190,17 @@ function renderAdminCalendar(body){
  function weekCards(){
   return '<div class="calendar-week-grid">'+week.map(({date,count})=>{
    const items=db.bookings.filter(b=>b.date===date&&b.status==='active'&&(adminStaffId==='any'||b.staffId===adminStaffId)).sort((a,b)=>a.start-b.start),stops=db.blocks.filter(b=>b.date===date&&(adminStaffId==='any'||b.staffId===adminStaffId));
-   return '<section class="week-card '+(date===adminDate?'week-selected':'')+'"><button class="week-card-head" data-week-open="'+date+'"><strong>'+names[day(date)]+' '+Number(date.slice(8))+'.'+Number(date.slice(5,7))+'.</strong><small>'+count+' varausta'+(stops.length?' · '+stops.length+' estoa':'')+'</small></button><div class="week-shifts">'+columns.map(p=>'<div class="week-shift"><strong>'+esc(p.name)+'</strong><span>'+esc(shiftSummary(p,date))+'</span></div>').join('')+'</div><div class="week-card-items">'+items.map(b=>'<button type="button" class="week-appointment attendance-'+esc(b.attendance||'waiting')+'" data-week-booking="'+esc(b.id)+'" data-week-date="'+date+'"><strong>'+clock(b.start)+' · '+esc(b.name)+'</strong><small>'+esc(bookingStaffName(b))+' · '+esc(b.service)+'</small></button>').join('')+stops.map(b=>'<button type="button" class="week-appointment week-block" data-week-block="'+esc(b.id)+'" data-week-date="'+date+'"><strong>'+(b.wholeDay?'Koko päivä':clock(b.start))+' · '+esc(b.label)+'</strong><small>'+esc(staffName(b.staffId))+'</small></button>').join('')+(!items.length&&!stops.length?'<p class="muted">Ei merkintöjä</p>':'')+'</div></section>';
+   return '<section class="week-card '+(date===adminDate?'week-selected':'')+'"><button class="week-card-head" data-week-open="'+date+'"><strong>'+names[day(date)]+' '+Number(date.slice(8))+'.'+Number(date.slice(5,7))+'.</strong><small>'+count+' varausta'+(stops.length?' · '+stops.length+' estoa':'')+'</small></button><div class="week-shifts">'+columns.map(p=>'<div class="week-shift"><strong>'+esc(p.name)+'</strong><span>'+esc(shiftSummary(p,date))+'</span></div>').join('')+'</div><div class="week-card-items">'+items.map(b=>'<button type="button" class="week-appointment attendance-'+esc(b.attendance||'waiting')+'" data-week-booking="'+esc(b.id)+'" data-week-date="'+date+'"><strong>'+clock(b.start)+' · '+esc(b.name)+'</strong><small>'+esc(bookingStaffName(b))+' · '+esc(b.service)+'</small><small class="week-attendance">'+esc(attendanceLabel(b))+'</small></button>').join('')+stops.map(b=>'<button type="button" class="week-appointment week-block" data-week-block="'+esc(b.id)+'" data-week-date="'+date+'"><strong>'+(b.wholeDay?'Koko päivä':clock(b.start))+' · '+esc(b.label)+'</strong><small>'+esc(staffName(b.staffId))+'</small></button>').join('')+(!items.length&&!stops.length?'<p class="muted">Ei merkintöjä</p>':'')+'</div></section>';
   }).join('')+'</div>';
  }
  body.innerHTML='<section class="adminpanel calendar-selector" aria-label="Kalenterin päivämäärä ja tekijä"><div class="calendar-controls"><div><label for="adminStaff">Tekijän kalenteri</label><select id="adminStaff">'+adminCalendarOptions()+'</select></div><div><label for="admdate">Siirry päivään</label><input type="date" id="admdate" value="'+esc(adminDate)+'"></div></div><div class="week-toolbar"><button class="btn outline small week-arrow" id="prevweek" aria-label="Edellinen viikko">‹</button><strong>'+Number(weekStart.slice(8))+'.'+Number(weekStart.slice(5,7))+'. – '+Number(week[6].date.slice(8))+'.'+Number(week[6].date.slice(5,7))+'.'+week[6].date.slice(0,4)+'</strong><button class="btn outline small week-arrow" id="nextweek" aria-label="Seuraava viikko">›</button><button class="btn outline small week-today" id="today">Tänään</button></div><div class="admin-week" aria-label="Viikon päivät">'+week.map(({date,count})=>'<button class="admin-day '+(date===adminDate?'chosen':'')+'" data-admin-day="'+date+'" aria-pressed="'+(date===adminDate)+'"><span>'+names[day(date)]+'</span><strong>'+Number(date.slice(8))+'</strong><small>'+(count?count+' var.':'–')+'</small></button>').join('')+'</div></section>'+
- '<div id="calendarTools" class="calendar-tools"><details class="adminpanel admin-disclosure calendar-report"><summary>Varaustilastot</summary><div class="report-head"><label for="reportPeriod">Ajanjakso</label><select id="reportPeriod" aria-label="Tilastojen aikaväli"><option value="day">Päivä</option><option value="week">Viikko</option><option value="month">Kuukausi</option></select></div><div id="reportValues"></div></details>'+
- '<details class="adminpanel admin-disclosure calendar-search" '+(calendarSearch?'open':'')+'><summary>Hae varauksia</summary><label class="visually-hidden" for="calendarSearch">Nimi tai puhelinnumero</label><input id="calendarSearch" type="search" placeholder="Nimi tai puhelinnumero" value="'+esc(calendarSearch)+'"><div id="calendarSearchResults" hidden></div></details></div>'+
- '<div class="calendar-day-head"><h2>'+esc(displayDate(adminDate))+'</h2><div class="action-row calendar-day-actions"><button class="btn outline small" id="prevday" aria-label="Edellinen päivä">Edellinen</button><button class="btn outline small" id="nextday" aria-label="Seuraava päivä">Seuraava</button></div></div>'+
+ '<div id="calendarTools" class="calendar-tools"><details class="adminpanel admin-disclosure calendar-report"><summary aria-label="Varaustilastot">Tilastot</summary><div class="report-head"><label for="reportPeriod">Ajanjakso</label><select id="reportPeriod" aria-label="Tilastojen aikaväli"><option value="day">Päivä</option><option value="week">Viikko</option><option value="month">Kuukausi</option></select></div><div id="reportValues"></div></details>'+
+ '<details class="adminpanel admin-disclosure calendar-search" '+(calendarSearch?'open':'')+'><summary aria-label="Hae varauksia">Haku</summary><label class="visually-hidden" for="calendarSearch">Nimi tai puhelinnumero</label><input id="calendarSearch" type="search" placeholder="Nimi tai puhelinnumero" value="'+esc(calendarSearch)+'"><div id="calendarSearchResults" hidden></div></details></div>'+
+ '<div class="calendar-day-head"><h2>'+esc(displayDate(adminDate))+'</h2><div class="action-row calendar-day-actions"><button class="btn outline small" id="prevday" aria-label="Edellinen päivä"><span class="day-word">Edellinen</span><span class="day-arrow" aria-hidden="true">‹</span></button><button class="btn outline small" id="nextday" aria-label="Seuraava päivä"><span class="day-word">Seuraava</span><span class="day-arrow" aria-hidden="true">›</span></button></div></div>'+
  '<div class="calendar-add-row"><button type="button" class="btn small" id="addManualBooking" '+(!activeStaff().length||!db.services.length?'disabled':'')+'>＋ Lisää varaus</button><div class="calendar-modes" role="group" aria-label="Kalenterin näkymä">'+[['day','Päivä'],['week','Viikko'],['list','Lista']].map(([value,label])=>'<button type="button" data-calendar-mode="'+value+'" aria-pressed="'+(calendarMode===value)+'" class="'+(calendarMode===value?'selected':'')+'">'+label+'</button>').join('')+'</div></div>'+
  '<p id="manualBookingNotice" role="status" hidden></p><section class="adminpanel" id="manualBookingPanel" hidden></section><div id="adminMovePanel" class="adminpanel admin-move-panel" hidden></div>'+
  (calendarMode==='day'?dayTimeline():calendarMode==='week'?weekCards():'<div class="calendar-lanes'+(columns.length<=1?' single-lane':'')+'">'+columns.map(p=>'<section class="adminpanel calendar-lane"><div class="lane-head"><div class="lane-title"><span class="lane-avatar">'+esc(p.name[0]||'?')+'</span><div><h3>'+esc(p.name)+'</h3><span class="muted">'+esc(shiftSummary(p,adminDate))+'</span></div></div></div><div class="lane-items">'+(all.some(b=>b.staffId===p.id)?all.filter(b=>b.staffId===p.id).map(appointmentCard).join(''):'<p class="lane-empty">Ei varauksia tai estoja</p>')+'</div></section>').join('')+'</div>')+
- (blockProvider?'<details class="adminpanel admin-disclosure" id="blockDetails"><summary>Lisää tauko tai poissaolo</summary><form id="blockform"><div id="blockFormFields"><div><label for="blockStaff">Tekijä</label><select id="blockStaff">'+staffOptions(blockProvider,false)+'</select></div><div><label for="blockKind">Eston tyyppi</label><select id="blockKind"><option value="break">Tauko</option><option value="absence">Poissaolo</option></select></div></div><label id="blockWholeRow" hidden><input type="checkbox" id="blockWhole"> Koko työpäivä / useita päiviä</label><div class="formrow" id="blockDates" hidden><div><label for="blockFromDate">Alkaa</label><input id="blockFromDate" type="date" value="'+adminDate+'"></div><div><label for="blockToDate">Päättyy (sis. päivän)</label><input id="blockToDate" type="date" value="'+adminDate+'"></div></div><div class="formrow" id="blockTimes"><div><label for="blockstart">Alkaa</label><input id="blockstart" type="time" required value="12:00"></div><div><label for="blockend">Päättyy</label><input id="blockend" type="time" required value="13:00"></div></div><label for="blocklabel">Lisätieto (valinnainen)</label><input id="blocklabel" maxlength="80" placeholder="Esim. lounas"><p class="error" id="blockerror" role="alert"></p><button class="btn small" style="margin-top:12px">Estä aika</button></form></details>':'')+
+ (blockProvider?'<details class="adminpanel admin-disclosure" id="blockDetails"><summary aria-label="Lisää tauko tai poissaolo">Tauko / poissaolo</summary><form id="blockform"><div id="blockFormFields"><div><label for="blockStaff">Tekijä</label><select id="blockStaff">'+staffOptions(blockProvider,false)+'</select></div><div><label for="blockKind">Eston tyyppi</label><select id="blockKind"><option value="break">Tauko</option><option value="absence">Poissaolo</option></select></div></div><label id="blockWholeRow" hidden><input type="checkbox" id="blockWhole"> Koko työpäivä / useita päiviä</label><div class="formrow" id="blockDates" hidden><div><label for="blockFromDate">Alkaa</label><input id="blockFromDate" type="date" value="'+adminDate+'"></div><div><label for="blockToDate">Päättyy (sis. päivän)</label><input id="blockToDate" type="date" value="'+adminDate+'"></div></div><div class="formrow" id="blockTimes"><div><label for="blockstart">Alkaa</label><input id="blockstart" type="time" required value="12:00"></div><div><label for="blockend">Päättyy</label><input id="blockend" type="time" required value="13:00"></div></div><label for="blocklabel">Lisätieto (valinnainen)</label><input id="blocklabel" maxlength="80" placeholder="Esim. lounas"><p class="error" id="blockerror" role="alert"></p><button class="btn small" style="margin-top:12px">Estä aika</button></form></details>':'')+
  '<section class="adminpanel calendar-history"><div class="history-head"><h3>Varaushistoria</h3><button type="button" class="btn outline small" id="seedDemo">Lisää demoajat</button></div><details class="history-list"><summary>Perutut varaukset ('+cancelled.length+')</summary>'+(cancelled.length?cancelled.map(b=>'<p class="muted">'+clock(b.start)+' · '+esc(b.name)+' · '+esc(bookingStaffName(b))+' · '+esc(b.service)+'</p>').join(''):'<p class="muted">Ei peruutuksia.</p>')+'</details><details class="history-list"><summary>Siirretyt varaukset ('+moved.length+')</summary>'+(moved.length?moved.map(({b,old})=>'<p class="muted">'+clock(old.start)+' · '+esc(b.name)+' · '+esc(old.staffName||staffName(old.staffId))+' → '+esc(displayDate(b.date))+' klo '+clock(b.start)+'</p>').join(''):'<p class="muted">Ei siirrettyjä varauksia.</p>')+'</details></section>';
  if($('blockDetails'))$('calendarTools').append($('blockDetails'));
  function renderReport(){
@@ -1225,7 +1292,7 @@ function renderHoursAdmin(body){
   current.hours=h;$('hourmsg').textContent=store()?'Työajat tallennettu.':saveErrorText;
  };
 }
-function adminView(on){$('public').hidden=on;$('admin').hidden=!on;$('mobilebook').hidden=on;$('navbook').hidden=on;document.querySelector('.links').hidden=on;document.querySelector('header.nav').hidden=on;document.querySelector('.demo').hidden=on;document.querySelector('footer.footer').hidden=on;document.body.classList.toggle('admin-mode',on);syncHeroCarousel();window.scrollTo(0,0);if(on){reload();renderAdmin()}else{reload();refreshPortfolio();renderServices();resetSelection()}}$('adminopen').onclick=()=>adminView(true);$('back').onclick=()=>adminView(false);$('homebrand').onclick=()=>{if(!$('admin').hidden)adminView(false)};document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;renderAdmin();window.scrollTo(0,0)});function renderAdmin(){
+function adminView(on){$('public').hidden=on;$('admin').hidden=!on;$('mobilebook').hidden=on;$('navbook').hidden=on;document.querySelector('.links').hidden=on;document.querySelector('header.nav').hidden=on;document.querySelector('.demo').hidden=on;document.querySelector('footer.footer').hidden=on;document.body.classList.toggle('admin-mode',on);syncHeroCarousel();window.scrollTo(0,0);if(on){reload();renderAdmin()}else{reload();refreshPortfolio();renderServices();resetSelection()}}$('adminopen').onclick=()=>adminView(true);$('back').onclick=()=>adminView(false);$('homebrand').onclick=()=>{if(!$('admin').hidden)adminView(false)};document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{if(tab===b.dataset.tab)return;tab=b.dataset.tab;renderAdmin();const a=$('adminbody');a.classList.remove('admin-section-enter');void a.offsetWidth;a.classList.add('admin-section-enter');window.scrollTo(0,0)});function renderAdmin(){
  document.querySelectorAll('[data-tab]').forEach(b=>{const active=b.dataset.tab===tab;b.classList.toggle('active',active);if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});$('adminTitle').textContent=({calendar:'Kalenteri',staff:'Tekijät',services:'Palvelut ja hinnat',hours:'Työajat',portfolio:'Galleria'})[tab]||'Hallinta';
  const body=$('adminbody');
  if(tab==='calendar'){renderAdminCalendar(body)}
@@ -1412,7 +1479,7 @@ function route(){
   pages.forEach(id=>{$(id).hidden=id!==page;$(id).classList.remove('page-enter')});
   if(page==='alku')renderHome();
   syncHeroCarousel();
-  if(page!=='alku')$(page).classList.add('page-enter');
+  $(page).classList.add('page-enter');
   syncNavigation(page);
   window.scrollTo(0,0);
 }
