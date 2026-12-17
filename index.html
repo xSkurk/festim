@@ -628,6 +628,35 @@ body.admin-mode{background:#f2efe7}
 @media(max-width:1000px){#admin .calendar-tools .calendar-report .admin-stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:630px){.calendar-tools{gap:5px;grid-template-columns:repeat(2,minmax(0,1fr))}.calendar-tools #blockDetails{grid-column:1/-1}#admin .calendar-tools .adminpanel{padding:9px 10px}.calendar-tools summary{font-size:12px}}
 
+/* Compact phone calendar and readable working hours. */
+.week-shifts{display:grid;gap:6px;padding:8px 7px;background:#f4f1e8;border-bottom:1px solid #ded8cb;min-width:0}
+.week-shift{display:grid;gap:2px;min-width:0;overflow-wrap:anywhere;line-height:1.3}
+.week-shift strong{font-size:12px;color:#29241c}
+.week-shift span{font-size:11px;color:#665d4d}
+@media(max-width:630px){
+ #admin .calendar-add-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:7px;align-items:stretch}
+ #admin .calendar-add-row .btn{width:100%;min-width:0;min-height:48px;font-size:12px;padding:8px 6px;white-space:normal;line-height:1.25}
+ #admin .calendar-add-row .calendar-modes{width:100%;padding:3px;box-sizing:border-box}
+ #admin .calendar-modes button{min-height:44px;font-size:12px;padding:4px 3px}
+ #admin .calendar-lane .lane-head .muted{overflow-wrap:anywhere}
+ #admin .calendar-lanes{grid-template-columns:minmax(0,1fr)}
+ #admin .manual-fields input,#admin .manual-fields select,#admin #blockform input:not([type=checkbox]),#admin #blockform select{font-size:16px;min-height:46px}
+ #admin .calendar-tools summary{min-height:30px;display:flex;align-items:center}
+ #admin .calendar-tools summary::marker{font-size:12px}
+ #admin .week-card-head{min-height:50px}
+ #admin .week-appointment strong{font-size:12px}
+ #admin .week-appointment small{font-size:11px}
+ #admin .hours-head{display:none}
+ #admin .hoursrow{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;padding:12px 0}
+ #admin .hoursrow label{grid-column:1/-1;font-size:14px;min-height:30px}
+ #admin .hoursrow input[type=time]{width:100%;min-width:0;min-height:44px;font-size:16px;text-align:center;padding:6px}
+ #admin .hoursrow input[type=checkbox]{width:20px;height:20px}
+ #admin .hoursrow .hours-time{min-width:0}
+ #admin .hoursrow .hours-time small{display:block;color:var(--muted);font-size:12px;margin:0 0 4px}
+}
+@media(min-width:631px){#admin .hoursrow .hours-time small{display:none}#admin .hoursrow .hours-time{min-width:0}}
+@media(max-width:480px){#admin .manual-fields{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:350px){#admin .calendar-add-row{grid-template-columns:minmax(0,1fr)}}
 </style><script type="application/ld+json">{"@context":"https://schema.org","@type":"HairSalon","name":"Parturi Festim","address":{"@type":"PostalAddress","streetAddress":"Helsingintie 13","postalCode":"24100","addressLocality":"Salo","addressCountry":"FI"},"telephone":"+358442358123","url":"https://xskurk.github.io/festim/","image":"https://xskurk.github.io/festim/assets/photo-01.webp"}</script></head><body><div class="demo">ESIKATSELU · Ajanvaraukset ovat testivarauksia, eivät oikeita asiakasvarauksia.</div><header class="nav"><div class="wrap navin"><a class="brand" href="#alku" id="homebrand"><img alt="" src="assets/photo-01.webp"/><span>FESTIM<small>PARTURI · SALO</small></span></a><nav aria-label="Päävalikko" class="links"><a href="#alku">Etusivu</a><a href="#palvelut">Palvelut</a><a href="#galleria">Galleria</a><a href="#meista">Festim</a><a href="#varaus">Ajanvaraus</a><a href="#yhteys">Yhteystiedot</a></nav><a class="btn" href="#varaus" id="navbook">Varaa aika <span aria-hidden="true"><svg class="ui-icon icon-diagonal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19 19 5M8 5h11v11"/></svg></span></a></div></header>
 <main id="public"><div id="alku"><section class="hero"><div class="hero-grid wrap"><div class="hero-copy"><div class="eyebrow">PARTURI / HELSINGINTIE 13 / SALO</div><h1><span>Parturi</span><span class="hero-accent">Festim<span class="dot">.</span></span></h1><p>Terävä leikkaus. Huoliteltu parta. Oma tyyli. Tervetuloa Helsingintielle, ajanvarauksella tai ilman.</p><div class="actions"><a class="btn" href="#varaus">Varaa oma aikasi <span><svg class="ui-icon icon-diagonal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19 19 5M8 5h11v11"/></svg></span></a><a class="textlink" href="#palvelut">Tutustu palveluihin <span><svg class="ui-icon icon-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v15m-6-6 6 6 6-6"/></svg></span></a></div><div class="hero-note"><span class="line"></span> PARTURI FESTIM <span>·</span> SALO</div></div><div class="hero-visual hero-carousel" id="heroCarousel" role="region" aria-label="Festimin vaihtuvat työnäytteet">
  <button type="button" class="hero-photo-stage" id="heroPhotoStage" aria-label="Pysäytä kuvien vaihto" aria-pressed="false">
@@ -935,9 +964,16 @@ function showBookingConfirmation(b){
  $('confirm').hidden=false;
  $('openMyBooking').onclick=()=>{$('manageBooking').open=true;$('manageCode').value=b.code;$('managePhone').value=b.phone;lookupBooking();$('manageBooking').scrollIntoView({block:'start',behavior:'smooth'})};
 }
-let adminStaffId='any',hoursStaffId='festim',calendarMode='day',reportPeriod='day',calendarSearch='';
+let adminStaffId='any',hoursStaffId='festim',calendarMode=window.matchMedia('(max-width: 630px)').matches?'list':'day',reportPeriod='day',calendarSearch='';
 function adminCalendarOptions(){
  return '<option value="any" '+(adminStaffId==='any'?'selected':'')+'>Kaikki tekijät</option>'+staffOptions(adminStaffId,false,true);
+}
+function shiftSummary(p,date){
+ if(!p.active)return 'Ei aktiivinen';
+ const h=p.hours[day(date)],stops=db.blocks.filter(b=>b.staffId===p.id&&b.date===date&&blockTypeLabel(b)==='Poissaolo');
+ if(stops.some(b=>b.wholeDay))return 'Poissa koko päivän';
+ if(!h)return 'Ei työvuoroa';
+ return hoursLabel([h])+(stops.length?' · Osan päivää poissa':'');
 }
 function calendarMatch(b){return b.date===adminDate&&(adminStaffId==='any'||b.staffId===adminStaffId)}
 function blockTypeLabel(b){return b.blockKind==='absence'||(!b.blockKind&&/poissa/i.test(b.label||''))?'Poissaolo':'Tauko'}
@@ -1068,7 +1104,7 @@ function renderAdminCalendar(body){
   const periods=columns.map(p=>p.hours[day(adminDate)]).filter(Boolean).map(h=>h.map(mins)),partial=all.filter(b=>!b.wholeDay),starts=periods.map(h=>h[0]).concat(partial.map(b=>b.start)),ends=periods.map(h=>h[1]).concat(partial.map(b=>b.end));
   const from=Math.max(0,Math.floor((starts.length?Math.min(...starts):600)/30)*30),to=Math.min(1440,Math.max(from+60,Math.ceil((ends.length?Math.max(...ends):1080)/30)*30));
   const rows=Array.from({length:Math.max(1,(to-from)/30)},(_,i)=>from+i*30),step=2,serviceForSlot=service('cut')||db.services[0];
-  const html='<div class="timeline-scroll"><div class="timeline-grid" style="--lane-count:'+columns.length+';--timeline-height:'+((to-from)*step)+'px"><div class="timeline-corner">Aika</div>'+columns.map(p=>'<div class="timeline-head"><strong>'+esc(p.name)+'</strong><small>'+esc(p.active&&p.hours[day(adminDate)]?hoursLabel([p.hours[day(adminDate)]]):'Ei työpäivää')+'</small></div>').join('')+
+  const html='<div class="timeline-scroll"><div class="timeline-grid" style="--lane-count:'+columns.length+';--timeline-height:'+((to-from)*step)+'px"><div class="timeline-corner">Aika</div>'+columns.map(p=>'<div class="timeline-head"><strong>'+esc(p.name)+'</strong><small>'+esc(shiftSummary(p,adminDate))+'</small></div>').join('')+
   '<div class="timeline-axis">'+rows.map(t=>'<div>'+clock(t)+'</div>').join('')+'</div>'+
   columns.map(p=>{
    const hours=p.active?p.hours[day(adminDate)]:null,items=all.filter(b=>b.staffId===p.id);
@@ -1087,7 +1123,7 @@ function renderAdminCalendar(body){
  function weekCards(){
   return '<div class="calendar-week-grid">'+week.map(({date,count})=>{
    const items=db.bookings.filter(b=>b.date===date&&b.status==='active'&&(adminStaffId==='any'||b.staffId===adminStaffId)).sort((a,b)=>a.start-b.start),stops=db.blocks.filter(b=>b.date===date&&(adminStaffId==='any'||b.staffId===adminStaffId));
-   return '<section class="week-card '+(date===adminDate?'week-selected':'')+'"><button class="week-card-head" data-week-open="'+date+'"><strong>'+names[day(date)]+' '+Number(date.slice(8))+'.'+Number(date.slice(5,7))+'.</strong><small>'+count+' varausta'+(stops.length?' · '+stops.length+' estoa':'')+'</small></button><div class="week-card-items">'+items.map(b=>'<button type="button" class="week-appointment attendance-'+esc(b.attendance||'waiting')+'" data-week-booking="'+esc(b.id)+'" data-week-date="'+date+'"><strong>'+clock(b.start)+' · '+esc(b.name)+'</strong><small>'+esc(bookingStaffName(b))+' · '+esc(b.service)+'</small></button>').join('')+stops.map(b=>'<button type="button" class="week-appointment week-block" data-week-block="'+esc(b.id)+'" data-week-date="'+date+'"><strong>'+(b.wholeDay?'Koko päivä':clock(b.start))+' · '+esc(b.label)+'</strong><small>'+esc(staffName(b.staffId))+'</small></button>').join('')+(!items.length&&!stops.length?'<p class="muted">Ei merkintöjä</p>':'')+'</div></section>';
+   return '<section class="week-card '+(date===adminDate?'week-selected':'')+'"><button class="week-card-head" data-week-open="'+date+'"><strong>'+names[day(date)]+' '+Number(date.slice(8))+'.'+Number(date.slice(5,7))+'.</strong><small>'+count+' varausta'+(stops.length?' · '+stops.length+' estoa':'')+'</small></button><div class="week-shifts">'+columns.map(p=>'<div class="week-shift"><strong>'+esc(p.name)+'</strong><span>'+esc(shiftSummary(p,date))+'</span></div>').join('')+'</div><div class="week-card-items">'+items.map(b=>'<button type="button" class="week-appointment attendance-'+esc(b.attendance||'waiting')+'" data-week-booking="'+esc(b.id)+'" data-week-date="'+date+'"><strong>'+clock(b.start)+' · '+esc(b.name)+'</strong><small>'+esc(bookingStaffName(b))+' · '+esc(b.service)+'</small></button>').join('')+stops.map(b=>'<button type="button" class="week-appointment week-block" data-week-block="'+esc(b.id)+'" data-week-date="'+date+'"><strong>'+(b.wholeDay?'Koko päivä':clock(b.start))+' · '+esc(b.label)+'</strong><small>'+esc(staffName(b.staffId))+'</small></button>').join('')+(!items.length&&!stops.length?'<p class="muted">Ei merkintöjä</p>':'')+'</div></section>';
   }).join('')+'</div>';
  }
  body.innerHTML='<section class="adminpanel calendar-selector" aria-label="Kalenterin päivämäärä ja tekijä"><div class="calendar-controls"><div><label for="adminStaff">Tekijän kalenteri</label><select id="adminStaff">'+adminCalendarOptions()+'</select></div><div><label for="admdate">Siirry päivään</label><input type="date" id="admdate" value="'+esc(adminDate)+'"></div></div><div class="week-toolbar"><button class="btn outline small week-arrow" id="prevweek" aria-label="Edellinen viikko">‹</button><strong>'+Number(weekStart.slice(8))+'.'+Number(weekStart.slice(5,7))+'. – '+Number(week[6].date.slice(8))+'.'+Number(week[6].date.slice(5,7))+'.'+week[6].date.slice(0,4)+'</strong><button class="btn outline small week-arrow" id="nextweek" aria-label="Seuraava viikko">›</button><button class="btn outline small week-today" id="today">Tänään</button></div><div class="admin-week" aria-label="Viikon päivät">'+week.map(({date,count})=>'<button class="admin-day '+(date===adminDate?'chosen':'')+'" data-admin-day="'+date+'" aria-pressed="'+(date===adminDate)+'"><span>'+names[day(date)]+'</span><strong>'+Number(date.slice(8))+'</strong><small>'+(count?count+' var.':'–')+'</small></button>').join('')+'</div></section>'+
@@ -1096,7 +1132,7 @@ function renderAdminCalendar(body){
  '<div class="calendar-day-head"><h2>'+esc(displayDate(adminDate))+'</h2><div class="action-row calendar-day-actions"><button class="btn outline small" id="prevday" aria-label="Edellinen päivä">Edellinen</button><button class="btn outline small" id="nextday" aria-label="Seuraava päivä">Seuraava</button></div></div>'+
  '<div class="calendar-add-row"><button type="button" class="btn small" id="addManualBooking" '+(!activeStaff().length||!db.services.length?'disabled':'')+'>＋ Lisää varaus</button><div class="calendar-modes" role="group" aria-label="Kalenterin näkymä">'+[['day','Päivä'],['week','Viikko'],['list','Lista']].map(([value,label])=>'<button type="button" data-calendar-mode="'+value+'" aria-pressed="'+(calendarMode===value)+'" class="'+(calendarMode===value?'selected':'')+'">'+label+'</button>').join('')+'</div></div>'+
  '<p id="manualBookingNotice" role="status" hidden></p><section class="adminpanel" id="manualBookingPanel" hidden></section><div id="adminMovePanel" class="adminpanel admin-move-panel" hidden></div>'+
- (calendarMode==='day'?dayTimeline():calendarMode==='week'?weekCards():'<div class="calendar-lanes'+(columns.length<=1?' single-lane':'')+'">'+columns.map(p=>'<section class="adminpanel calendar-lane"><div class="lane-head"><div class="lane-title"><span class="lane-avatar">'+esc(p.name[0]||'?')+'</span><div><h3>'+esc(p.name)+'</h3><span class="muted">'+esc(p.hours[day(adminDate)]?hoursLabel([p.hours[day(adminDate)]]):'Ei työpäivää')+'</span></div></div></div><div class="lane-items">'+(all.some(b=>b.staffId===p.id)?all.filter(b=>b.staffId===p.id).map(appointmentCard).join(''):'<p class="lane-empty">Ei varauksia tai estoja</p>')+'</div></section>').join('')+'</div>')+
+ (calendarMode==='day'?dayTimeline():calendarMode==='week'?weekCards():'<div class="calendar-lanes'+(columns.length<=1?' single-lane':'')+'">'+columns.map(p=>'<section class="adminpanel calendar-lane"><div class="lane-head"><div class="lane-title"><span class="lane-avatar">'+esc(p.name[0]||'?')+'</span><div><h3>'+esc(p.name)+'</h3><span class="muted">'+esc(shiftSummary(p,adminDate))+'</span></div></div></div><div class="lane-items">'+(all.some(b=>b.staffId===p.id)?all.filter(b=>b.staffId===p.id).map(appointmentCard).join(''):'<p class="lane-empty">Ei varauksia tai estoja</p>')+'</div></section>').join('')+'</div>')+
  (blockProvider?'<details class="adminpanel admin-disclosure" id="blockDetails"><summary>Lisää tauko tai poissaolo</summary><form id="blockform"><div id="blockFormFields"><div><label for="blockStaff">Tekijä</label><select id="blockStaff">'+staffOptions(blockProvider,false)+'</select></div><div><label for="blockKind">Eston tyyppi</label><select id="blockKind"><option value="break">Tauko</option><option value="absence">Poissaolo</option></select></div></div><label id="blockWholeRow" hidden><input type="checkbox" id="blockWhole"> Koko työpäivä / useita päiviä</label><div class="formrow" id="blockDates" hidden><div><label for="blockFromDate">Alkaa</label><input id="blockFromDate" type="date" value="'+adminDate+'"></div><div><label for="blockToDate">Päättyy (sis. päivän)</label><input id="blockToDate" type="date" value="'+adminDate+'"></div></div><div class="formrow" id="blockTimes"><div><label for="blockstart">Alkaa</label><input id="blockstart" type="time" required value="12:00"></div><div><label for="blockend">Päättyy</label><input id="blockend" type="time" required value="13:00"></div></div><label for="blocklabel">Lisätieto (valinnainen)</label><input id="blocklabel" maxlength="80" placeholder="Esim. lounas"><p class="error" id="blockerror" role="alert"></p><button class="btn small" style="margin-top:12px">Estä aika</button></form></details>':'')+
  '<section class="adminpanel calendar-history"><div class="history-head"><h3>Varaushistoria</h3><button type="button" class="btn outline small" id="seedDemo">Lisää demoajat</button></div><details class="history-list"><summary>Perutut varaukset ('+cancelled.length+')</summary>'+(cancelled.length?cancelled.map(b=>'<p class="muted">'+clock(b.start)+' · '+esc(b.name)+' · '+esc(bookingStaffName(b))+' · '+esc(b.service)+'</p>').join(''):'<p class="muted">Ei peruutuksia.</p>')+'</details><details class="history-list"><summary>Siirretyt varaukset ('+moved.length+')</summary>'+(moved.length?moved.map(({b,old})=>'<p class="muted">'+clock(old.start)+' · '+esc(b.name)+' · '+esc(old.staffName||staffName(old.staffId))+' → '+esc(displayDate(b.date))+' klo '+clock(b.start)+'</p>').join(''):'<p class="muted">Ei siirrettyjä varauksia.</p>')+'</details></section>';
  if($('blockDetails'))$('calendarTools').append($('blockDetails'));
@@ -1178,7 +1214,7 @@ function renderHoursAdmin(body){
  if(!staff(hoursStaffId))hoursStaffId=activeStaff()[0]?.id||db.staff[0]?.id;
  const p=staff(hoursStaffId);
  if(!p){body.innerHTML='<div class="adminpanel"><p>Lisää ensin tekijä Tekijät-välilehdellä.</p></div>';return}
- body.innerHTML=`<div class="adminpanel"><h3>Tekijän viikoittaiset työajat</h3><label for="hoursStaff">Tekijä</label><select id="hoursStaff">${staffOptions(p.id,false,true)}</select><p class="muted">Liikkeen julkiset aukioloajat muodostuvat aktiivisten tekijöiden työajoista. Aiemmat varaukset eivät peruunnu automaattisesti.</p><form id="hoursform"><div class="hours-head"><span>Päivä</span><span>Alkaa</span><span>Päättyy</span></div>${[1,2,3,4,5,6,0].map(i=>`<div class="hoursrow"><label><input type="checkbox" id="on${i}" ${p.hours[i]?'checked':''}>${names[i]} töissä</label><input type="time" aria-label="${names[i]} alkaa" id="from${i}" required value="${p.hours[i]?.[0]||'10:00'}"><input type="time" aria-label="${names[i]} päättyy" id="to${i}" required value="${p.hours[i]?.[1]||'18:00'}"></div>`).join('')}<button class="btn small">Tallenna työajat</button><p id="hourmsg" class="muted"></p></form></div>`;
+ body.innerHTML=`<div class="adminpanel"><h3>Tekijän viikoittaiset työajat</h3><label for="hoursStaff">Tekijä</label><select id="hoursStaff">${staffOptions(p.id,false,true)}</select><p class="muted">Liikkeen julkiset aukioloajat muodostuvat aktiivisten tekijöiden työajoista. Aiemmat varaukset eivät peruunnu automaattisesti.</p><form id="hoursform"><div class="hours-head"><span>Päivä</span><span>Alkaa</span><span>Päättyy</span></div>${[1,2,3,4,5,6,0].map(i=>`<div class="hoursrow"><label><input type="checkbox" id="on${i}" ${p.hours[i]?'checked':''}>${names[i]} töissä</label><div class="hours-time"><small aria-hidden="true">Alkaa</small><input type="time" aria-label="${names[i]} alkaa" id="from${i}" required value="${p.hours[i]?.[0]||'10:00'}"></div><div class="hours-time"><small aria-hidden="true">Päättyy</small><input type="time" aria-label="${names[i]} päättyy" id="to${i}" required value="${p.hours[i]?.[1]||'18:00'}"></div></div>`).join('')}<button class="btn small">Tallenna työajat</button><p id="hourmsg" class="muted"></p></form></div>`;
  $('hoursStaff').onchange=e=>{hoursStaffId=e.target.value;renderAdmin()};
  $('hoursform').onsubmit=e=>{
   e.preventDefault();reload();const current=staff(hoursStaffId);if(!current)return;
@@ -1365,6 +1401,11 @@ function syncNavigation(page){
   if(mobile)mobile.setAttribute('aria-current',page==='meista'?'true':'page');
 }
 function route(){
+  if(location.hash==='#hallinta'){
+    document.title='Hallinta (demo) | Parturi Festim Salo';
+    if($('admin').hidden)adminView(true);
+    return;
+  }
   const page=currentPage();
   const pageTitle={alku:'Parturi Festim Salo | Hiustenleikkaukset ja partapalvelut',palvelut:'Hinnasto | Parturi Festim Salo',galleria:'Työnäytteet | Parturi Festim Salo',varaus:'Ajanvaraus (demo) | Parturi Festim Salo',meista:'Parturi Festim | Salo',yhteys:'Yhteystiedot ja aukioloajat | Parturi Festim Salo'};document.title=pageTitle[page];
   if(!$('admin').hidden)adminView(false);
@@ -1384,7 +1425,7 @@ window.addEventListener('hashchange',route);
 window.addEventListener('popstate',route);
 window.addEventListener('pageshow',()=>syncNavigation(currentPage()));
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const page=a.getAttribute('href').slice(1);if(!pages.includes(page))return;e.preventDefault();if(a.dataset.homeFilter){galleryStaff='all';$('galleryStaff').value='all';document.querySelector('[data-filter="'+a.dataset.homeFilter+'"]')?.click()}navigateTo(page);});
-$('back').onclick=()=>{adminView(false);route()};$('homebrand').onclick=null;route();
+$('back').onclick=()=>{if(location.hash==='#hallinta')history.replaceState(null,'','#alku');adminView(false);route()};$('homebrand').onclick=null;route();
 </script></body></html>
 
 
